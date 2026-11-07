@@ -1,0 +1,9 @@
+.big { font-size: 40rpx; font-weight: 600; margin: 8rpx 0; }
+.line { display: flex; margin-top: 14rpx; }
+.line .label { width: 160rpx; flex-shrink: 0; color: #8A8578; }
+.tags { margin-top: 12rpx; }
+.para { display: block; margin-top: 12rpx; line-height: 1.7; white-space: pre-wrap; }
+.photos { display: flex; flex-wrap: wrap; }
+.photo { width: 196rpx; height: 196rpx; margin: 0 12rpx 12rpx 0; border-radius: 12rpx; }
+.actions { display: flex; gap: 20rpx; margin-top: 40rpx; }
+.actions .btn { flex: 1; }

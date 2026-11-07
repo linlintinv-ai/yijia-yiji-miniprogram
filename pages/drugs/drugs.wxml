@@ -1,0 +1,16 @@
+<view class="wrap">
+  <view class="muted head">{{memberName}} · 开过 {{list.length}} 种药，按最近一次开药排序</view>
+  <view wx:if="{{!list.length}}" class="empty">还没有药方记录</view>
+  <view wx:for="{{list}}" wx:for-item="g" wx:key="name" class="card">
+    <view class="title">{{g.name}}<text class="muted"> · {{g.items.length}} 次</text></view>
+    <view wx:for="{{g.items}}" wx:key="recordId" class="item" data-id="{{item.recordId}}" bindtap="goDetail">
+      <view class="row between">
+        <text>{{item.date}} {{item.hospital}}{{item.doctor ? ' · ' + item.doctor : ''}}</text>
+        <text class="tag {{item.status === 'stopped' ? 'warn' : (item.status === 'done' ? 'gray' : '')}}">{{item.statusText}}</text>
+      </view>
+      <view class="muted" wx:if="{{item.usage || item.qty}}">{{item.qty}}{{item.qty && item.usage ? ' · ' : ''}}{{item.usage}}</view>
+      <view class="muted" wx:if="{{item.endDate}}">{{item.status === 'done' ? '用完' : '停药'}}于 {{item.endDate}}</view>
+      <view class="note" wx:if="{{item.note}}">{{item.note}}</view>
+    </view>
+  </view>
+</view>

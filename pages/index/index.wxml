@@ -1,0 +1,42 @@
+<view class="wrap">
+  <scroll-view scroll-x class="members" enable-flex>
+    <view wx:for="{{members}}" wx:key="id" class="member {{item.id === currentId ? 'on' : ''}}" data-id="{{item.id}}" bindtap="switchMember">{{item.name}}</view>
+  </scroll-view>
+
+  <view class="search" bindtap="goSearch"><text class="muted">搜医院、检查、药名、标签</text></view>
+
+  <view wx:if="{{upcoming.length}}" class="card notice">
+    <view class="title">即将复查</view>
+    <view wx:for="{{upcoming}}" wx:key="id" class="notice-row" data-id="{{item.id}}" bindtap="goDetail">
+      <text class="tag warn">{{item.nextReview}}</text>
+      <text>{{item.hospital}} {{item.dept}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{needBackup}}" class="card backup" bindtap="goMine">
+    <text>超过 30 天没备份了，换手机或误删会丢记录。</text>
+    <text class="link">去备份 ›</text>
+  </view>
+
+  <view wx:if="{{!total}}" class="empty">
+    <view>还没有记录</view>
+    <view>点右下角「＋ 记一笔」，记下第一次就诊</view>
+  </view>
+
+  <block wx:for="{{groups}}" wx:for-item="g" wx:key="year">
+    <view class="section-title">{{g.year}} 年 · {{g.items.length}} 次</view>
+    <view wx:for="{{g.items}}" wx:key="id" class="card rec" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="row between">
+        <text class="title">{{item.hospital}}</text>
+        <text class="muted">{{item.md}}</text>
+      </view>
+      <view class="muted sub" wx:if="{{item.dept || item.reason}}">{{item.dept}}{{item.dept && item.reason ? ' · ' : ''}}{{item.reason}}</view>
+      <view>
+        <text wx:for="{{item.exams}}" wx:for-item="ex" wx:key="*this" class="tag">{{ex}}</text>
+        <text wx:if="{{item.drugCount}}" class="tag gray">药 {{item.drugCount}} 种</text>
+        <text wx:if="{{item.photoCount}}" class="tag gray">照片 {{item.photoCount}}</text>
+      </view>
+    </view>
+  </block>
+</view>
+<view class="fab" bindtap="goAdd">＋ 记一笔</view>

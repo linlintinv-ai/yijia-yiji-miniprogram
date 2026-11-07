@@ -1,0 +1,28 @@
+<view class="wrap">
+  <view class="section-title">家人 · 点选切换，长按改名或删除</view>
+  <view class="card">
+    <view wx:for="{{members}}" wx:key="id" class="member row between" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="switchMember" bindlongpress="editMember">
+      <text class="{{item.id === currentId ? 'on' : ''}}">{{item.id === currentId ? '● ' : ''}}{{item.name}}</text>
+      <text class="muted">{{item.count}} 条</text>
+    </view>
+    <view class="add" bindtap="addMember">＋ 添加家人</view>
+  </view>
+
+  <view class="section-title">记录</view>
+  <view class="card">
+    <view class="entry row between" bindtap="goDrugs"><text>用药历史</text><text class="muted">按药名查看 ›</text></view>
+  </view>
+
+  <view class="section-title">备份 · 数据只在这台手机里</view>
+  <view class="card">
+    <view class="muted tip">上次备份：{{lastBackup || '还没备份过'}}。换手机或删除小程序前请先备份。</view>
+    <view class="btn" bindtap="exportBackup">导出备份，发到文件传输助手</view>
+    <view class="btn ghost gap" bindtap="importBackup">从聊天记录导入备份</view>
+  </view>
+
+  <view class="section-title">关于</view>
+  <view class="card muted about">
+    <view>一家医记只做记录：所有内容只保存在你的手机本地，开发者看不到，也不会上传到任何服务器。</view>
+    <view class="gap-s">本工具不提供诊断、报告解读或用药建议。身体不适请及时就医，用药请遵医嘱。</view>
+  </view>
+</view>

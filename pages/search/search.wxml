@@ -1,0 +1,13 @@
+<view class="wrap">
+  <input class="box" focus value="{{kw}}" bindinput="onInput" placeholder="在「{{memberName}}」的记录里搜医院、检查、药名、标签" confirm-type="search"/>
+  <view wx:if="{{!searched && tags.length}}">
+    <view class="section-title">按标签找</view>
+    <text wx:for="{{tags}}" wx:key="*this" class="tag" data-v="{{item}}" bindtap="tapTag">{{item}}</text>
+  </view>
+  <view wx:if="{{searched}}" class="section-title">找到 {{results.length}} 条</view>
+  <view wx:for="{{results}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="goDetail">
+    <view class="row between"><text class="title">{{item.hospital}}</text><text class="muted">{{item.date}}</text></view>
+    <view class="muted" wx:if="{{item.dept || item.reason}}">{{item.dept}}{{item.dept && item.reason ? ' · ' : ''}}{{item.reason}}</view>
+    <view><text wx:for="{{item.exams}}" wx:for-item="ex" wx:key="*this" class="tag">{{ex}}</text></view>
+  </view>
+</view>

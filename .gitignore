@@ -1,0 +1,5 @@
+*.key
+private.*.key
+node_modules/
+preview-qrcode.jpg
+.DS_Store

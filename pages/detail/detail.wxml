@@ -1,0 +1,51 @@
+<view class="wrap" wx:if="{{r}}">
+  <view class="card">
+    <view class="muted">{{r.date}} · {{memberName}}</view>
+    <view class="big">{{r.hospital}}</view>
+    <view class="muted" wx:if="{{r.dept || r.doctor}}">{{r.dept}}{{r.dept && r.doctor ? ' · ' : ''}}{{r.doctor ? r.doctor + ' 医生' : ''}}</view>
+    <view class="line" wx:if="{{r.reason}}"><text class="label">就诊原因</text><text>{{r.reason}}</text></view>
+    <view class="line" wx:if="{{r.nextReview}}"><text class="label">下次复查</text><text class="tag warn">{{r.nextReview}}</text></view>
+    <view class="line" wx:if="{{r.cost}}"><text class="label">花费</text><text>{{r.cost}} 元</text></view>
+    <view wx:if="{{r.tags.length}}" class="tags"><text wx:for="{{r.tags}}" wx:key="*this" class="tag gray">{{item}}</text></view>
+  </view>
+
+  <block wx:if="{{r.exams.length || r.result}}">
+    <view class="section-title">检查与医嘱</view>
+    <view class="card">
+      <view wx:if="{{r.exams.length}}"><text wx:for="{{r.exams}}" wx:key="*this" class="tag">{{item}}</text></view>
+      <text wx:if="{{r.result}}" class="para" user-select>{{r.result}}</text>
+    </view>
+  </block>
+
+  <block wx:if="{{drugs.length}}">
+    <view class="section-title">药方 · {{drugs.length}} 种</view>
+    <view wx:for="{{drugs}}" wx:key="name" class="card">
+      <view class="row between">
+        <text class="title">{{item.name}}</text>
+        <text class="tag {{item.status === 'stopped' ? 'warn' : (item.status === 'done' ? 'gray' : '')}}">{{item.statusText}}</text>
+      </view>
+      <view class="muted" wx:if="{{item.spec || item.qty}}">{{item.spec}}{{item.spec && item.qty ? ' · ' : ''}}{{item.qty}}</view>
+      <view class="line" wx:if="{{item.usage}}"><text class="label">用法用量</text><text>{{item.usage}}</text></view>
+      <view class="line" wx:if="{{item.days}}"><text class="label">天数</text><text>{{item.days}}</text></view>
+      <view class="line" wx:if="{{item.endDate}}"><text class="label">{{item.status === 'done' ? '用完日期' : '停药日期'}}</text><text>{{item.endDate}}</text></view>
+      <view class="line" wx:if="{{item.note}}"><text class="label">备注</text><text>{{item.note}}</text></view>
+    </view>
+  </block>
+
+  <block wx:if="{{r.photos.length}}">
+    <view class="section-title">照片 · 点开可放大、长按保存</view>
+    <view class="card photos">
+      <image wx:for="{{r.photos}}" wx:key="*this" src="{{item}}" mode="aspectFill" class="photo" data-src="{{item}}" bindtap="preview"/>
+    </view>
+  </block>
+
+  <block wx:if="{{r.note}}">
+    <view class="section-title">备注</view>
+    <view class="card"><text class="para" user-select>{{r.note}}</text></view>
+  </block>
+
+  <view class="actions">
+    <view class="btn" bindtap="edit">编辑</view>
+    <view class="btn danger" bindtap="remove">删除</view>
+  </view>
+</view>

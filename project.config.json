@@ -1,0 +1,14 @@
+{
+  "appid": "wxd3c4e514f3663caa",
+  "projectname": "yijia-yiji",
+  "compileType": "miniprogram",
+  "libVersion": "3.4.0",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": true
+  },
+  "description": "一家医记：全家就诊与用药记录，数据只存本机"
+}

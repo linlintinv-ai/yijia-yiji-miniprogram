@@ -1,0 +1,8 @@
+.member { padding: 22rpx 0; border-bottom: 1rpx solid #F0EFEC; }
+.member .on { color: #2F5D50; font-weight: 600; }
+.add { padding-top: 22rpx; color: #2F5D50; }
+.entry { padding: 6rpx 0; }
+.tip { margin-bottom: 20rpx; line-height: 1.6; }
+.gap { margin-top: 20rpx; }
+.about { line-height: 1.7; }
+.gap-s { margin-top: 12rpx; }
