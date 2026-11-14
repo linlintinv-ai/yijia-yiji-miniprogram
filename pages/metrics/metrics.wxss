@@ -1,0 +1,18 @@
+.head { margin: 0 8rpx 20rpx; }
+.plus { color: #D97A86; font-size: 28rpx; }
+.latest { margin-top: 12rpx; align-items: baseline; }
+.val { font-size: 48rpx; font-weight: 700; margin-right: 16rpx; color: #2B2A27; }
+.val.out { color: #E07B24; }
+.small { font-size: 24rpx; margin-top: 6rpx; }
+.note { margin: 24rpx 8rpx; font-size: 24rpx; line-height: 1.6; }
+.val.gval { font-size: 30rpx; font-weight: 600; }
+.val.out { color: #C8701E; }
+.mask { position: fixed; left: 0; right: 0; top: 0; bottom: 0; background: rgba(0,0,0,0.35); z-index: 20; display: flex; align-items: flex-end; }
+.sheet { width: 100%; background: #fff; border-radius: 28rpx 28rpx 0 0; padding: 28rpx 28rpx calc(28rpx + env(safe-area-inset-bottom)); box-sizing: border-box; }
+.sheet-head { margin-bottom: 8rpx; }
+.sheet-body { max-height: 70vh; }
+.opt { padding: 24rpx 8rpx; border-bottom: 1rpx solid #F1E7E8; }
+.opt .sub { max-width: 60%; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item { padding: 28rpx; }
+.sec-lead { padding: 28rpx 8rpx 8rpx; }
+.title.s { font-size: 28rpx; margin-bottom: 4rpx; }

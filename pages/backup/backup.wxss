@@ -1,0 +1,7 @@
+.gap { margin-top: 12rpx; line-height: 1.6; }
+.part { padding: 20rpx 0; border-bottom: 1rpx solid #F1E7E8; }
+.part:last-child { border-bottom: none; }
+.btn.small { padding: 14rpx 32rpx; font-size: 28rpx; }
+.sent { color: #D97A86; }
+.done { color: #D97A86; text-align: center; }
+.tips { line-height: 1.8; }

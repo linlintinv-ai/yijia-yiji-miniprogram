@@ -1,0 +1,65 @@
+<view class="wrap">
+  <view class="row between top">
+    <text class="muted">{{memberName}} · 只做记录，不提供吃法建议</text>
+    <text class="doc" bindtap="goDoctor">给医生看 ›</text>
+  </view>
+
+  <!-- 营养补剂 -->
+  <view class="block">
+    <view class="row between bhead">
+      <text class="title">营养补剂</text>
+      <text wx:if="{{hasTotals}}" class="link" bindtap="goTotals">按成分合计 ›</text>
+    </view>
+    <view wx:if="{{!supps.length && !suppsOff.length}}" class="muted small blank">钙片、Q10、维生素等。成分可以不填。</view>
+    <swipe-row wx:for="{{supps}}" wx:key="id" key="{{item.id}}" bg="#FFFFFF" radius="16rpx" gap="12rpx" bind:tapitem="tapSupp" bind:delete="delSupp">
+      <view class="sp">
+        <view class="row between">
+          <view><text class="name">{{item.name}}</text><text wx:if="{{item.brand}}" class="muted"> · {{item.brand}}</text></view>
+          <text wx:if="{{item.start}}" class="muted small">{{item.start}} 起</text>
+        </view>
+        <view wx:if="{{item.dose}}" class="dose">{{item.dose}}</view>
+        <view wx:if="{{item.daily}}" class="muted small">{{item.daily}}</view>
+        <view wx:if="{{item.stock}}" class="small {{item.low ? 'low' : 'muted'}}">{{item.stock}}{{item.low ? ' · 已加到待买药' : ''}}</view>
+      </view>
+    </swipe-row>
+    <view wx:if="{{suppsOff.length}}" class="muted small offbar" bindtap="toggleSuppOff">已停 {{suppsOff.length}} 种 {{showSuppOff ? '收起' : '›'}}</view>
+    <block wx:if="{{showSuppOff}}">
+      <swipe-row wx:for="{{suppsOff}}" wx:key="id" key="{{item.id}}" bg="#FFFFFF" radius="16rpx" gap="12rpx" bind:tapitem="tapSupp" bind:delete="delSupp">
+        <view class="sp off"><text class="name">{{item.name}}</text><view class="muted small">{{item.stop}}</view></view>
+      </swipe-row>
+    </block>
+    <view class="link add" bindtap="addSupp">＋ 添加营养补剂</view>
+  </view>
+
+  <view class="divider"><text>药物</text></view>
+
+  <!-- 药物：处方（就诊自动带入）+ 非处方（手动添加） -->
+  <view class="block" id="drugs">
+    <view class="row between bhead">
+      <text class="title">药物</text>
+      <text class="muted small">处方药来自就诊记录</text>
+    </view>
+    <view wx:if="{{!drugs.length && !drugsOff.length}}" class="muted small blank">就诊记录里的药方会自动出现在这里；自己买的非处方药可以手动添加。</view>
+    <swipe-row wx:for="{{drugs}}" wx:key="key" key="{{item.key}}" bg="#FFFFFF" radius="16rpx" gap="12rpx" label="{{item.type === 'otc' ? '删除' : '去就诊'}}" bind:tapitem="tapDrug" bind:delete="delDrug">
+      <view class="sp">
+        <view class="row between">
+          <view><text class="dtag {{item.type}}">{{item.tag}}</text><text class="name">{{item.name}}</text></view>
+          <text class="st on">在用</text>
+        </view>
+        <view wx:if="{{item.sub}}" class="dose">{{item.sub}}</view>
+        <view class="muted small">{{item.start ? item.start + ' 开始' : ''}}{{item.type === 'rx' ? ' · 最近 ' + item.from : ''}}</view>
+      </view>
+    </swipe-row>
+    <view wx:if="{{drugsOff.length}}" class="muted small offbar" bindtap="toggleDrugOff">已停用 {{drugsOff.length}} 种 {{showDrugOff ? '收起' : '›'}}</view>
+    <block wx:if="{{showDrugOff}}">
+      <view wx:for="{{drugsOff}}" wx:key="key" class="sp off plain" data-key="{{item.key}}" bindtap="tapDrug">
+        <view class="row between">
+          <view><text class="dtag {{item.type}}">{{item.tag}}</text><text class="name">{{item.name}}</text></view>
+          <text class="st">停用</text>
+        </view>
+        <view class="muted small">{{item.start ? item.start + ' 开始' : ''}}{{item.stop ? ' · ' + item.stop + ' 停用' : ''}}</view>
+      </view>
+    </block>
+    <view class="link add" bindtap="addOtc">＋ 添加非处方药</view>
+  </view>
+</view>

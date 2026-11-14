@@ -6,15 +6,16 @@
   <view class="search" bindtap="goSearch"><text class="muted">搜医院、检查、药名、标签</text></view>
 
   <view wx:if="{{upcoming.length}}" class="card notice">
-    <view class="title">即将复查</view>
-    <view wx:for="{{upcoming}}" wx:key="id" class="notice-row" data-id="{{item.id}}" bindtap="goDetail">
-      <text class="tag warn">{{item.nextReview}}</text>
-      <text>{{item.hospital}} {{item.dept}}</text>
+    <view class="row between"><text class="title">即将复诊</text><text class="muted small" bindtap="goMine">全部待办 ›</text></view>
+    <view wx:for="{{upcoming}}" wx:key="id" class="notice-row" data-id="{{item.id}}" bindtap="goTodo">
+      <text class="tag {{item.overdue ? 'warn' : ''}}">{{item.overdue ? '已过期 ' : ''}}{{item.when}}</text>
+      <text class="ntitle">{{item.title}}</text>
+      <text class="muted small">{{item.type}}</text>
     </view>
   </view>
 
   <view wx:if="{{needBackup}}" class="card backup" bindtap="goMine">
-    <text>超过 30 天没备份了，换手机或误删会丢记录。</text>
+    <text>有 {{needBackup}} 处改动还没备份。数据只存在这台手机里，删除小程序或换手机就没了。</text>
     <text class="link">去备份 ›</text>
   </view>
 
@@ -25,7 +26,8 @@
 
   <block wx:for="{{groups}}" wx:for-item="g" wx:key="year">
     <view class="section-title">{{g.year}} 年 · {{g.items.length}} 次</view>
-    <view wx:for="{{g.items}}" wx:key="id" class="card rec" data-id="{{item.id}}" bindtap="goDetail">
+    <swipe-row wx:for="{{g.items}}" wx:key="id" key="{{item.id}}" radius="20rpx" gap="20rpx" bind:tapitem="tapRec" bind:delete="delRec">
+    <view class="rec">
       <view class="row between">
         <text class="title">{{item.hospital}}</text>
         <text class="muted">{{item.md}}</text>
@@ -37,6 +39,7 @@
         <text wx:if="{{item.photoCount}}" class="tag gray">照片 {{item.photoCount}}</text>
       </view>
     </view>
+    </swipe-row>
   </block>
 </view>
 <view class="fab" bindtap="goAdd">＋ 记一笔</view>

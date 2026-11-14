@@ -1,0 +1,36 @@
+<view class="wrap">
+  <view class="row between head">
+    <text class="muted">共 {{items.length}} 次 · 按时间从近到远</text>
+    <text wx:if="{{items.length > 1}}" class="more" bindtap="togglePick">{{picking ? '取消' : '并排对比'}}</text>
+  </view>
+  <view wx:if="{{picking}}" class="pickbar">选两次，左右并排看照片（已选 {{picked.length}}/2）</view>
+
+  <view wx:if="{{aliases.length}}" class="card aliases">
+    <text class="muted small">已合并进来：</text>
+    <text wx:for="{{aliases}}" wx:key="*this" class="tag gray" data-n="{{item}}" bindtap="unmerge">{{item}} · 撤销</text>
+  </view>
+
+  <view class="timeline">
+    <view wx:for="{{items}}" wx:for-index="i" wx:key="recordId" class="tl-item">
+      <view class="tl-dot"></view>
+      <view class="card tl-card {{picking ? 'picking' : ''}} {{pickedMap[item.recordId] ? 'picked' : ''}}" data-id="{{item.recordId}}" bindtap="cardTap">
+        <view class="row between">
+          <view>
+            <text wx:if="{{picking}}" class="pk">{{pickedMap[item.recordId] ? '●' : '○'}}</text>
+            <text class="title">{{item.date}}</text>
+            <text class="muted"> · {{item.hospital}}{{item.dept ? ' ' + item.dept : ''}}</text>
+          </view>
+          <text wx:if="{{!picking}}" class="more" data-id="{{item.recordId}}" catchtap="goDetail">详情 ›</text>
+        </view>
+        <view wx:if="{{item.other}}" class="muted small">记录里写的是「{{item.other}}」</view>
+        <text wx:if="{{item.result}}" class="para" user-select>{{item.result}}</text>
+        <view wx:if="{{item.thumbs.length}}" class="photos">
+          <view wx:for="{{item.thumbs}}" wx:for-item="p" wx:for-index="j" wx:key="src" class="photo" data-i="{{i}}" data-j="{{j}}" data-id="{{item.recordId}}" catchtap="photoTap">
+            <image src="{{p.src}}" mode="aspectFill" style="transform: rotate({{p.deg}}deg)"/>
+          </view>
+        </view>
+        <view wx:if="{{!item.result && !item.thumbs.length}}" class="muted small">这次没有填结果，也没有照片</view>
+      </view>
+    </view>
+  </view>
+</view>

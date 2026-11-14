@@ -1,0 +1,14 @@
+<view class="cmp">
+  <view wx:for="{{cols}}" wx:for-item="col" wx:for-index="c" wx:key="recordId" class="col">
+    <view class="chead">
+      <view class="cdate">{{col.date}}</view>
+      <view class="muted small">{{col.hospital}}{{col.dept ? ' ' + col.dept : ''}}</view>
+    </view>
+    <view wx:for="{{col.thumbs}}" wx:for-item="p" wx:for-index="j" wx:key="src" class="cphoto" data-c="{{c}}" data-j="{{j}}" bindtap="preview">
+      <image src="{{p.src}}" mode="widthFix" style="transform: rotate({{p.deg}}deg)"/>
+    </view>
+    <view wx:if="{{!col.thumbs.length}}" class="muted small nophoto">这次没有照片</view>
+    <text wx:if="{{col.result}}" class="cres" user-select>{{col.result}}</text>
+  </view>
+</view>
+<view class="muted small cnote">点照片可放大、旋转。横着拍的单子转正后再对比更方便。</view>

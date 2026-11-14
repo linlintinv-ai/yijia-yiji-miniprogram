@@ -1,0 +1,8 @@
+page { background: #141414; }
+.sw { width: 100%; }
+.area, .mv { position: relative; overflow: hidden; }
+.img { position: absolute; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; padding-bottom: env(safe-area-inset-bottom); display: flex; align-items: center; justify-content: space-between; padding-left: 32rpx; padding-right: 32rpx; background: #141414; color: #fff; box-sizing: content-box; }
+.count { color: #AAA; font-size: 26rpx; width: 120rpx; }
+.act { background: #D97A86; color: #fff; padding: 16rpx 40rpx; border-radius: 999rpx; font-size: 28rpx; }
+.act.ghost { background: transparent; border: 2rpx solid #666; color: #DDD; }

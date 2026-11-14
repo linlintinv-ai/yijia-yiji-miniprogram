@@ -1,3 +1,3 @@
 .head { margin: 0 8rpx 20rpx; }
-.item { padding: 18rpx 0; border-top: 1rpx solid #F0EFEC; margin-top: 14rpx; }
-.note { margin-top: 8rpx; font-size: 26rpx; color: #4A473F; background: #FAF9F6; padding: 12rpx 16rpx; border-radius: 10rpx; }
+.item { padding: 18rpx 0; border-top: 1rpx solid #F1E7E8; margin-top: 14rpx; }
+.note { margin-top: 8rpx; font-size: 26rpx; color: #4A473F; background: #FFFFFF; padding: 12rpx 16rpx; border-radius: 10rpx; }

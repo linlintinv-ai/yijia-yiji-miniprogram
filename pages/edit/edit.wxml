@@ -10,14 +10,14 @@
       <input value="{{form.hospital}}" data-f="hospital" bindinput="onInput" bindfocus="onFocus" bindblur="onBlur" placeholder="例如：复旦大学附属妇产科医院"/>
     </view>
     <view wx:if="{{focus === 'hospital' && dict.hospitals.length}}" class="chips">
-      <text wx:for="{{dict.hospitals}}" wx:key="*this" wx:if="{{index < 8}}" class="tag" data-f="hospital" data-v="{{item}}" bindtap="pick">{{item}}</text>
+      <text wx:for="{{dict.hospitals}}" wx:key="*this" wx:if="{{index < 8}}" class="tag" data-f="hospital" data-v="{{item}}" bindtap="pick" data-field="hospitals" bindlongpress="forgetChip">{{item}}</text>
     </view>
     <view class="field">
       <text class="label">科室</text>
       <input value="{{form.dept}}" data-f="dept" bindinput="onInput" bindfocus="onFocus" bindblur="onBlur" placeholder="例如：妇科"/>
     </view>
     <view wx:if="{{focus === 'dept' && dict.depts.length}}" class="chips">
-      <text wx:for="{{dict.depts}}" wx:key="*this" wx:if="{{index < 8}}" class="tag" data-f="dept" data-v="{{item}}" bindtap="pick">{{item}}</text>
+      <text wx:for="{{dict.depts}}" wx:key="*this" wx:if="{{index < 8}}" class="tag" data-f="dept" data-v="{{item}}" bindtap="pick" data-field="depts" bindlongpress="forgetChip">{{item}}</text>
     </view>
     <view class="field"><text class="label">医生</text><input value="{{form.doctor}}" data-f="doctor" bindinput="onInput" placeholder="选填"/></view>
     <view class="field"><text class="label">就诊原因</text><input value="{{form.reason}}" data-f="reason" bindinput="onInput" placeholder="例如：孕前检查"/></view>
@@ -32,9 +32,14 @@
       <input class="flex" value="{{examInput}}" data-k="examInput" bindinput="onListInput" bindconfirm="addItem" data-list="exams" placeholder="输入检查名，如 TCT"/>
       <text class="mini-btn" data-k="examInput" data-list="exams" bindtap="addItem">添加</text>
     </view>
+    <view wx:if="{{examSug.length}}" class="chips sug">
+      <text class="muted">联想：</text>
+      <text wx:for="{{examSug}}" wx:key="name" class="tag" data-k="examInput" data-list="exams" data-v="{{item.name}}" bindtap="addItem">{{item.name}}{{item.to ? ' → ' + item.to : ''}}</text>
+    </view>
     <view wx:if="{{dict.exams.length}}" class="chips">
       <text class="muted">常用：</text>
-      <text wx:for="{{dict.exams}}" wx:key="*this" wx:if="{{index < 10}}" class="tag gray" data-k="examInput" data-list="exams" data-v="{{item}}" bindtap="addItem">{{item}}</text>
+      <text wx:for="{{dict.exams}}" wx:key="*this" wx:if="{{index < 10}}" class="tag gray" data-k="examInput" data-list="exams" data-v="{{item}}" bindtap="addItem" data-field="exams" bindlongpress="forgetChip">{{item}}</text>
+      <view class="hint">长按常用词可以去掉</view>
     </view>
     <view class="field col">
       <text class="label">结果或医嘱</text>
@@ -50,7 +55,7 @@
     </view>
     <view class="field"><text class="label">药名 *</text><input value="{{d.name}}" data-i="{{i}}" data-f="name" bindinput="onDrugInput" bindfocus="onDrugFocus" bindblur="onBlur" placeholder="照抄处方"/></view>
     <view wx:if="{{focus === 'drug' + i && dict.drugs.length}}" class="chips">
-      <text wx:for="{{dict.drugs}}" wx:key="*this" wx:if="{{index < 8}}" class="tag" data-i="{{i}}" data-v="{{item}}" bindtap="pickDrugName">{{item}}</text>
+      <text wx:for="{{dict.drugs}}" wx:key="*this" wx:if="{{index < 8}}" class="tag" data-i="{{i}}" data-v="{{item}}" bindtap="pickDrugName" data-field="drugs" bindlongpress="forgetChip">{{item}}</text>
     </view>
     <view class="field"><text class="label">规格</text><input value="{{d.spec}}" data-i="{{i}}" data-f="spec" bindinput="onDrugInput" placeholder="如 0.5g×12 片"/></view>
     <view class="field"><text class="label">开了多少</text><input value="{{d.qty}}" data-i="{{i}}" data-f="qty" bindinput="onDrugInput" placeholder="如 2 盒"/></view>
@@ -69,24 +74,58 @@
   </view>
   <view class="btn ghost" bindtap="addDrug">＋ 加一种药</view>
 
-  <view class="section-title">照片（检查单、病历、处方单）</view>
+  <view class="section-title">照片（检查单、病历、处方单）· 点开可旋转</view>
   <view class="card">
     <view class="photos">
-      <view wx:for="{{form.photos}}" wx:key="*this" class="photo">
-        <image src="{{item}}" mode="aspectFill" data-src="{{item}}" bindtap="previewPhoto"/>
+      <view wx:for="{{thumbs}}" wx:key="src" class="photo">
+        <image src="{{item.src}}" mode="aspectFill" style="transform: rotate({{item.deg}}deg)" data-i="{{index}}" bindtap="previewPhoto"/>
         <view class="x" data-i="{{index}}" catchtap="removePhoto">×</view>
       </view>
       <view wx:if="{{form.photos.length < 9}}" class="photo add" bindtap="addPhotos">＋</view>
     </view>
   </view>
 
+  <view class="section-title">花费 · 选填</view>
+  <view class="card">
+    <view class="field" bindtap="toggleCost">
+      <text class="label">合计（元）</text>
+      <text class="flex1 {{costTotal ? '' : 'muted'}}">{{costTotal || '不填'}}</text>
+      <text class="muted">{{costOpen ? '收起' : '分类填写 ›'}}</text>
+    </view>
+    <block wx:if="{{costOpen}}">
+      <view wx:for="{{costCats}}" wx:key="key" class="field sub">
+        <text class="label">{{item.label}}</text>
+        <input type="digit" value="{{form.costs[item.key]}}" data-k="{{item.key}}" bindinput="onCost" placeholder="0"/>
+      </view>
+    </block>
+  </view>
+
+  <view class="section-title">就诊体验 · 只有你自己看得到</view>
+  <view class="card">
+    <view class="stars">
+      <text wx:for="{{stars}}" wx:key="*this" class="star {{item <= form.exp.stars ? 'on' : ''}}" data-n="{{item}}" bindtap="setStars">★</text>
+      <text class="muted star-tip">{{form.exp.stars ? form.exp.stars + ' 星' : '点星打分'}}</text>
+    </view>
+    <view class="chips">
+      <text wx:for="{{expTags}}" wx:key="t" class="tag {{item.on ? '' : 'gray'}}" data-t="{{item.t}}" bindtap="toggleExpTag">{{item.t}}</text>
+    </view>
+    <textarea class="exp-text" auto-height maxlength="1000" value="{{form.exp.text}}" data-f="exp.text" bindinput="onInput" placeholder="排队多久、医生态度、有没有讲清楚……下次选医院、选医生时可以翻出来看"/>
+  </view>
+
   <view class="section-title">其他</view>
   <view class="card">
-    <view class="field"><text class="label">花费（元）</text><input type="digit" value="{{form.cost}}" data-f="cost" bindinput="onInput" placeholder="选填"/></view>
     <picker mode="date" value="{{form.nextReview}}" data-f="nextReview" bindchange="onDate">
-      <view class="field"><text class="label">下次复查</text><text>{{form.nextReview || '不填'}}</text></view>
+      <view class="field"><text class="label">下次复查/预约</text><text>{{form.nextReview || '不填'}}</text></view>
     </picker>
-    <view wx:if="{{form.nextReview}}" class="muted clear" bindtap="clearReview">清除复查日期</view>
+    <block wx:if="{{form.nextReview}}">
+      <picker mode="time" value="{{form.nextTime || '09:00'}}" data-f="nextTime" bindchange="onDate">
+        <view class="field"><text class="label">时间</text><text class="{{form.nextTime ? '' : 'muted'}}">{{form.nextTime || '选填'}}</text></view>
+      </picker>
+      <view class="row between review-acts">
+        <text class="cal" bindtap="addCalendar">加到手机日历（前一晚 8 点提醒）</text>
+        <text class="muted" bindtap="clearReview">清除</text>
+      </view>
+    </block>
     <view class="field col">
       <text class="label">标签</text>
       <view>
@@ -97,7 +136,7 @@
         <text class="mini-btn" data-k="tagInput" data-list="tags" bindtap="addItem">添加</text>
       </view>
       <view wx:if="{{dict.tags.length}}" class="chips">
-        <text wx:for="{{dict.tags}}" wx:key="*this" wx:if="{{index < 10}}" class="tag gray" data-k="tagInput" data-list="tags" data-v="{{item}}" bindtap="addItem">{{item}}</text>
+        <text wx:for="{{dict.tags}}" wx:key="*this" wx:if="{{index < 10}}" class="tag gray" data-k="tagInput" data-list="tags" data-v="{{item}}" bindtap="addItem" data-field="tags" bindlongpress="forgetChip">{{item}}</text>
       </view>
     </view>
     <view class="field col">
@@ -105,6 +144,8 @@
       <textarea auto-height maxlength="1000" value="{{form.note}}" data-f="note" bindinput="onInput" placeholder="选填"/>
     </view>
   </view>
+</view>
 
-  <view class="btn save" bindtap="save">保存</view>
+<view class="savebar">
+  <view class="btn" bindtap="save">保存</view>
 </view>

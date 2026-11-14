@@ -1,0 +1,21 @@
+<view class="wrap">
+  <view class="section-title">要包含的内容 · 点选</view>
+  <view class="card">
+    <text wx:for="{{opts}}" wx:key="key" class="opt {{item.on ? 'on' : ''}} {{item.disabled ? 'dis' : ''}}" data-i="{{index}}" bindtap="toggle">{{item.on ? '✓ ' : ''}}{{item.label}}{{item.key === 'photos' && photoCount ? '（' + photoCount + '）' : ''}}</text>
+    <view class="muted small tip">花费、就诊体验、照片默认不放。卡片和文字都只在你手机上生成，不会上传。</view>
+  </view>
+
+  <view class="section-title">预览</view>
+  <view class="preview">
+    <canvas type="2d" id="card" style="width: {{cssW}}px; height: {{cssH}}px"></canvas>
+  </view>
+
+  <view class="section-title">文字版 · 适合长辈看</view>
+  <view class="card"><text class="txt" user-select>{{text}}</text></view>
+</view>
+
+<view class="bar">
+  <view class="b main {{ready ? '' : 'wait'}}" bindtap="shareImage">发给家人</view>
+  <view class="b" bindtap="saveImage">存到相册</view>
+  <view class="b" bindtap="copyText">复制为文字</view>
+</view>

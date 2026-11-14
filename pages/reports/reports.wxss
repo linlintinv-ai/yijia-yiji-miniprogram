@@ -1,0 +1,11 @@
+.head { margin: 0 8rpx 20rpx; line-height: 1.6; }
+.line { padding: 22rpx 0; border-bottom: 1rpx solid #F1E7E8; }
+.line:last-child { border-bottom: none; }
+.name { font-size: 32rpx; }
+.small { font-size: 24rpx; margin-top: 4rpx; }
+.mask { position: fixed; left: 0; right: 0; top: 0; bottom: 0; background: rgba(0,0,0,0.35); z-index: 20; display: flex; align-items: flex-end; }
+.sheet { width: 100%; background: #fff; border-radius: 28rpx 28rpx 0 0; padding: 28rpx 28rpx calc(28rpx + env(safe-area-inset-bottom)); box-sizing: border-box; }
+.sheet-head { margin-bottom: 8rpx; }
+.sheet-body { max-height: 60vh; }
+.opt { padding: 24rpx 8rpx; border-bottom: 1rpx solid #F1E7E8; }
+.blank { padding: 24rpx 0; }

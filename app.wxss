@@ -1,15 +1,18 @@
-page { background: #F6F4EF; color: #2B2A27; font-size: 30rpx; font-family: -apple-system, "PingFang SC", sans-serif; }
+/* 一家医记 · 白底 + 浅粉
+   页面 #FFFFFF · 卡片 #FBF6F6 · 主色浅粉 #F3C5C9（标签、选中、强调）· 按钮与图标 #D97A86
+   正文 #2B2A27 · 次要 #8C8587 · 警示用橙色（超出范围、过期、中途停药） */
+page { background: #FFFFFF; color: #2B2A27; font-size: 30rpx; font-family: -apple-system, "PingFang SC", sans-serif; }
 .wrap { padding: 24rpx 28rpx 160rpx; }
-.card { background: #fff; border-radius: 20rpx; padding: 28rpx; margin-bottom: 20rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.03); }
-.muted { color: #8A8578; font-size: 26rpx; }
+.card { background: #FBF6F6; border-radius: 20rpx; padding: 28rpx; margin-bottom: 20rpx; }
+.muted { color: #8C8587; font-size: 26rpx; }
 .title { font-size: 32rpx; font-weight: 600; }
 .row { display: flex; align-items: center; }
 .between { justify-content: space-between; }
-.tag { display: inline-block; padding: 4rpx 16rpx; margin: 6rpx 10rpx 0 0; border-radius: 999rpx; background: #EAF0EC; color: #2F5D50; font-size: 24rpx; }
-.tag.warn { background: #FBEFE3; color: #A25A1E; }
-.tag.gray { background: #F0EFEC; color: #6B675E; }
-.btn { background: #2F5D50; color: #fff; border-radius: 16rpx; font-size: 30rpx; padding: 22rpx 0; text-align: center; }
-.btn.ghost { background: #fff; color: #2F5D50; border: 2rpx solid #2F5D50; }
-.btn.danger { background: #fff; color: #B3412F; border: 2rpx solid #E5C4BD; }
-.section-title { font-size: 26rpx; color: #8A8578; margin: 28rpx 8rpx 12rpx; }
-.empty { text-align: center; color: #8A8578; padding: 120rpx 0; line-height: 1.8; }
+.tag { display: inline-block; padding: 4rpx 16rpx; margin: 6rpx 10rpx 0 0; border-radius: 999rpx; background: #F3C5C9; color: #2B2A27; font-size: 24rpx; }
+.tag.warn { background: #FDEFE2; color: #C8701E; }
+.tag.gray { background: #FFFFFF; color: #8C8587; }
+.btn { background: #D97A86; color: #fff; border-radius: 16rpx; font-size: 30rpx; padding: 22rpx 0; text-align: center; }
+.btn.ghost { background: #fff; color: #D97A86; border: 2rpx solid #D97A86; }
+.btn.danger { background: #fff; color: #B3412F; border: 2rpx solid #EBC9C4; }
+.section-title { font-size: 26rpx; color: #8C8587; margin: 28rpx 8rpx 12rpx; }
+.empty { text-align: center; color: #8C8587; padding: 120rpx 0; line-height: 1.8; }

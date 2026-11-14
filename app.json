@@ -5,22 +5,55 @@
     "pages/detail/detail",
     "pages/search/search",
     "pages/mine/mine",
-    "pages/drugs/drugs"
+    "pages/drugs/drugs",
+    "pages/photo/photo",
+    "pages/stats/stats",
+    "pages/backup/backup",
+    "pages/metrics/metrics",
+    "pages/metric/metric",
+    "pages/reading/reading",
+    "pages/metric-edit/metric-edit",
+    "pages/archive/archive",
+    "pages/reports/reports",
+    "pages/report/report",
+    "pages/todo-edit/todo-edit",
+    "pages/compare/compare",
+    "pages/meds/meds",
+    "pages/supp-edit/supp-edit",
+    "pages/doctor/doctor",
+    "pages/share/share",
+    "pages/nutrients/nutrients"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#F6F4EF",
+    "navigationBarBackgroundColor": "#FFFFFF",
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "一家医记",
-    "backgroundColor": "#F6F4EF"
+    "backgroundColor": "#FFFFFF"
   },
   "tabBar": {
-    "color": "#8A8578",
-    "selectedColor": "#2F5D50",
+    "color": "#8C8587",
+    "selectedColor": "#D97A86",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [
-      { "pagePath": "pages/index/index", "text": "首页" },
-      { "pagePath": "pages/mine/mine", "text": "我的" }
+      {
+        "pagePath": "pages/index/index",
+        "text": "记录",
+        "iconPath": "images/tab_record.png",
+        "selectedIconPath": "images/tab_record_on.png"
+      },
+      {
+        "pagePath": "pages/archive/archive",
+        "text": "档案",
+        "iconPath": "images/tab_archive.png",
+        "selectedIconPath": "images/tab_archive_on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab_mine.png",
+        "selectedIconPath": "images/tab_mine_on.png"
+      }
     ]
   },
   "style": "v2",

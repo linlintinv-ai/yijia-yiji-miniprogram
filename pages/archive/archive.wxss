@@ -1,0 +1,30 @@
+.members { white-space: nowrap; margin-bottom: 20rpx; }
+.member { display: inline-block; padding: 12rpx 32rpx; margin-right: 16rpx; border-radius: 999rpx; background: #FBF6F6; color: #8C8587; }
+.member.on { background: #F3C5C9; color: #2B2A27; font-weight: 600; }
+.head { margin-bottom: 12rpx; }
+.more { color: #D97A86; font-size: 26rpx; }
+.blank { font-size: 26rpx; line-height: 1.6; }
+.line { padding: 18rpx 0; border-top: 1rpx solid #F1E7E8; }
+.small { font-size: 24rpx; }
+.grid { display: flex; flex-wrap: wrap; margin: 0 -8rpx; }
+.mcell { width: calc(50% - 16rpx); margin: 8rpx; padding: 18rpx 20rpx; background: #FFFFFF; border-radius: 16rpx; box-sizing: border-box; }
+.mval { font-size: 40rpx; font-weight: 700; margin: 4rpx 0; }
+.mval.out { color: #C8701E; }
+.money { font-size: 36rpx; font-weight: 700; color: #2B2A27; }
+/* 0.5.0 健康指标横向滑动 */
+.hscroll { white-space: nowrap; margin: 0 -8rpx; }
+.hscroll .mcell { display: inline-block; vertical-align: top; width: 250rpx; margin: 8rpx; white-space: normal; }
+.mname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mval.gval { font-size: 28rpx; font-weight: 600; margin: 10rpx 0 8rpx; }
+.addcell { width: 120rpx !important; text-align: center; color: #D97A86; font-size: 48rpx; line-height: 120rpx; }
+.mline { margin-top: 8rpx; }
+.mfoot { margin-top: 20rpx; padding-top: 16rpx; border-top: 1rpx solid #F1E7E8; }
+.link { color: #D97A86; font-size: 26rpx; }
+/* 0.5.3 用药两卡 */
+.medcard { margin-bottom: 0; }
+.mdiv { height: 2rpx; background: #F1E7E8; margin: 20rpx 24rpx; }
+.mdiv + .medcard { margin-bottom: 20rpx; }
+.dline { padding: 14rpx 0; border-top: 1rpx solid #F1E7E8; font-size: 28rpx; }
+.dtag { display: inline-block; font-size: 22rpx; padding: 2rpx 12rpx; border-radius: 8rpx; margin-right: 12rpx; }
+.dtag.rx { background: #F3C5C9; color: #2B2A27; }
+.dtag.otc { background: #fff; color: #6E6668; border: 1rpx solid #EBDCDE; }

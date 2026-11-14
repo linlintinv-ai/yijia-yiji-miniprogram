@@ -1,0 +1,11 @@
+<view class="wrap">
+  <view class="muted head">{{memberName}} · 每天从补剂里吃到的各成分合计（在吃的补剂）</view>
+  <view class="card">
+    <view wx:for="{{rows}}" wx:key="name" class="nrow">
+      <view class="row between"><text class="nname">{{item.name}}</text><text class="namt">{{item.amount}} {{item.unit}} / 天</text></view>
+      <view class="muted small">{{item.fromText}}</view>
+    </view>
+    <view wx:if="{{!rows.length}}" class="muted">还没有填了成分的补剂。</view>
+  </view>
+  <view class="muted small foot">只按你填的成分和吃法相加，不显示推荐量，也不判断多少合适。{{skipped ? '另有 ' + skipped + ' 种补剂没填成分，没算进来。' : ''}}</view>
+</view>

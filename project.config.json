@@ -10,5 +10,25 @@
     "minified": true,
     "urlCheck": true
   },
-  "description": "一家医记：全家就诊与用药记录，数据只存本机"
+  "description": "一家医记：全家就诊与用药记录，数据只存本机",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "tests"
+      },
+      {
+        "type": "folder",
+        "value": "scripts"
+      },
+      {
+        "type": "file",
+        "value": "README.md"
+      },
+      {
+        "type": "file",
+        "value": "CHANGELOG.md"
+      }
+    ]
+  }
 }

@@ -1,0 +1,71 @@
+<view class="wrap">
+  <scroll-view wx:if="{{members.length > 1}}" scroll-x class="members" enable-flex>
+    <view wx:for="{{members}}" wx:key="id" class="member {{item.id === currentId ? 'on' : ''}}" data-id="{{item.id}}" bindtap="switchMember">{{item.name}}</view>
+  </scroll-view>
+
+  <view class="card hcard">
+    <view class="row between head" bindtap="goMetrics">
+      <text class="title">健康指标</text>
+      <text class="more">{{metrics.length ? '管理 ›' : '添加 ›'}}</text>
+    </view>
+    <view wx:if="{{!metrics.length}}" class="muted blank">记血糖、血压、体重，也能记糖耐量、血脂、甲功这类化验单，自动画曲线。</view>
+    <scroll-view wx:else scroll-x class="hscroll" enable-flex>
+      <view wx:for="{{metrics}}" wx:key="id" class="mcell" data-id="{{item.id}}" bindtap="goMetric">
+        <view class="muted small mname">{{item.name}}</view>
+        <view class="mval {{item.group ? 'gval' : ''}} {{item.out ? 'out' : ''}}">{{item.value || '—'}}</view>
+        <view class="muted small">{{item.value ? item.when + (item.unit ? ' · ' + item.unit : '') : '还没有记录'}}</view>
+      </view>
+      <view class="mcell addcell" bindtap="goMetrics"><text>＋</text></view>
+    </scroll-view>
+  </view>
+
+  <!-- 用药：上「营养补剂」、下「药物」，中间分隔线 -->
+  <view class="card medcard">
+    <view class="row between head" bindtap="goMeds">
+      <text class="title">营养补剂</text>
+      <text class="more" catchtap="suppMore">{{hasTotals ? '按成分合计 ›' : '全部 ›'}}</text>
+    </view>
+    <view wx:if="{{!supps.length}}" class="muted blank">钙片、Q10、维生素等，可以记每次吃多少、什么时候吃。</view>
+    <view wx:else class="mline" bindtap="goMeds"><text wx:for="{{supps}}" wx:key="*this" class="tag">{{item}}</text></view>
+    <view class="link mfoot" bindtap="addSupp">＋ 添加营养补剂</view>
+  </view>
+  <view class="mdiv"></view>
+  <view class="card medcard">
+    <view class="row between head" data-tab="drug" bindtap="goMeds">
+      <text class="title">药物</text>
+      <text class="more">全部 ›</text>
+    </view>
+    <view wx:if="{{!drugsOn.length}}" class="muted blank">{{drugs.total ? '目前没有在用的药。' : '就诊药方自动带入，也可以手动添加非处方药。'}}</view>
+    <view wx:for="{{drugsOn}}" wx:key="key" class="dline row between" data-tab="drug" bindtap="goMeds">
+      <view><text class="dtag {{item.type}}">{{item.tag}}</text><text>{{item.name}}</text></view>
+      <text class="muted small">{{item.start ? item.start + ' 起' : ''}}</text>
+    </view>
+    <view class="row between mfoot">
+      <text class="link" bindtap="addOtc">＋ 添加非处方药</text>
+      <text class="link" bindtap="goDoctor">给医生看 ›</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row between head" bindtap="goReports">
+      <text class="title">检查报告</text>
+      <text class="more">{{reportTotal ? '全部 ' + reportTotal + ' 项 ›' : ''}}</text>
+    </view>
+    <view wx:if="{{!reports.length}}" class="muted blank">记录里填了检查项目或拍了照片，就会自动按检查项目归档到这里。</view>
+    <view wx:for="{{reports}}" wx:key="key" class="line row between" data-key="{{item.key}}" bindtap="goReport">
+      <text>{{item.name}}</text>
+      <text class="muted">{{item.count}} 次 · {{item.photoCount}} 张 · 最近 {{item.last}}</text>
+    </view>
+  </view>
+
+  <view class="card" bindtap="goStats">
+    <view class="row between head">
+      <text class="title">花费统计</text>
+      <text class="more">统计 ›</text>
+    </view>
+    <view class="row between">
+      <text class="muted">{{year}} 年 · {{cost.count}} 次就诊填了花费</text>
+      <text class="money">¥ {{cost.total}}</text>
+    </view>
+  </view>
+</view>

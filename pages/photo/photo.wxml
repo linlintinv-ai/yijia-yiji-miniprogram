@@ -1,0 +1,14 @@
+<swiper class="sw" style="height:{{H}}px" current="{{current}}" bindchange="onSwipe" disable-touch="{{zoomed}}">
+  <swiper-item wx:for="{{items}}" wx:key="name">
+    <movable-area class="area" style="width:{{W}}px;height:{{H}}px" scale-area>
+      <movable-view class="mv" style="width:{{W}}px;height:{{H}}px" direction="all" scale scale-min="1" scale-max="4" scale-value="{{index === current ? scale : 1}}" bindscale="onScale" out-of-bounds="{{false}}">
+        <image class="img" src="{{item.src}}" mode="aspectFit" style="{{item.style}}"/>
+      </movable-view>
+    </movable-area>
+  </swiper-item>
+</swiper>
+<view class="bar">
+  <text class="count">{{current + 1}} / {{items.length}}</text>
+  <view class="act" bindtap="rotate">↻ 旋转</view>
+  <view class="act ghost" bindtap="original">看原图</view>
+</view>

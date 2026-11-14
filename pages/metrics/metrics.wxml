@@ -1,0 +1,49 @@
+<view class="wrap">
+  <view class="muted head">{{memberName}} 的健康指标 · 自己记录，自动画曲线</view>
+
+  <view wx:if="{{!items.length}}" class="empty">
+    <view>还没有指标</view>
+    <view>可以记血糖、血压、体重，也能记糖耐量、血脂、甲功这类化验单</view>
+  </view>
+
+  <swipe-row wx:for="{{items}}" wx:key="id" key="{{item.id}}" radius="20rpx" gap="20rpx" bind:tapitem="tapItem" bind:delete="delItem">
+  <view class="item">
+    <view class="row between">
+      <view>
+        <text class="title">{{item.name}}</text>
+        <text class="muted"> · {{item.sub}}</text>
+      </view>
+      <text class="plus" data-id="{{item.id}}" catchtap="quickAdd">{{item.group ? '＋ 记一组' : '＋ 记一次'}}</text>
+    </view>
+    <view wx:if="{{item.value}}" class="row latest">
+      <text class="val {{item.group ? 'gval' : ''}} {{item.out ? 'out' : ''}}">{{item.value}}</text>
+      <text class="muted">{{item.when}}{{item.scene ? ' · ' + item.scene : ''}}</text>
+    </view>
+    <view wx:else class="muted latest">还没有记录</view>
+    <view class="muted small">{{item.count}} 条{{item.range ? ' · 参考范围 ' + item.range : ''}}</view>
+  </view>
+  </swipe-row>
+
+  <view class="btn ghost" bindtap="add">＋ 添加指标</view>
+  <view class="muted note">参考范围按报告或医生给的目标填。橙色只表示超出报告参考范围，本工具只做记录，不做解读和判断。</view>
+</view>
+
+<view wx:if="{{showAdd}}" class="mask" bindtap="closeAdd">
+  <view class="sheet" catchtap="noop">
+    <view class="row between sheet-head"><text class="title">添加指标</text><text class="muted" bindtap="closeAdd">取消</text></view>
+    <scroll-view scroll-y class="sheet-body">
+      <view class="sec-lead">
+        <view class="title s">化验单（一次测几个时间点或几项）</view>
+        <view class="muted small">如糖耐量：空腹、1h、2h、3h，一次录入一组，可以几次叠在一起对比</view>
+      </view>
+      <view wx:for="{{groups}}" wx:key="key" class="opt row between" data-k="{{item.key}}" bindtap="pickPreset"><text>{{item.name}}</text><text class="muted small sub">{{item.sub}}</text></view>
+      <view class="opt row between" data-g="1" bindtap="custom"><text>自定义化验单</text><text class="muted small">如 肝功能、尿常规</text></view>
+      <view class="sec-lead">
+        <view class="title s">单项（每次记一个数）</view>
+        <view class="muted small">如 血糖、血压、体重，天天测的</view>
+      </view>
+      <view wx:for="{{singles}}" wx:key="key" class="opt row between" data-k="{{item.key}}" bindtap="pickPreset"><text>{{item.name}}</text><text class="muted small">{{item.sub}}</text></view>
+      <view class="opt row between" bindtap="custom"><text>自定义单项</text><text class="muted small">如 尿酸、体温</text></view>
+    </scroll-view>
+  </view>
+</view>

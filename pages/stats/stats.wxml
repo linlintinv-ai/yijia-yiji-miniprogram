@@ -1,0 +1,56 @@
+<view class="wrap">
+  <view wx:if="{{multi}}" class="seg">
+    <text class="seg-i {{scope === 'me' ? 'on' : ''}}" data-s="me" bindtap="tapScope">{{memberName}}</text>
+    <text class="seg-i {{scope === 'all' ? 'on' : ''}}" data-s="all" bindtap="tapScope">全家</text>
+  </view>
+
+  <scroll-view scroll-x class="ranges" enable-flex>
+    <text wx:for="{{ranges}}" wx:key="key" class="range {{range === item.key ? 'on' : ''}}" data-k="{{item.key}}" bindtap="tapRange">{{item.label}}</text>
+  </scroll-view>
+
+  <view wx:if="{{range === 'custom'}}" class="card row dates">
+    <picker mode="date" value="{{from}}" bindchange="onFrom"><text class="date">{{from || '开始日期'}}</text></picker>
+    <text class="muted">至</text>
+    <picker mode="date" value="{{to}}" bindchange="onTo"><text class="date">{{to || '结束日期'}}</text></picker>
+  </view>
+
+  <view class="card hero">
+    <view class="muted">{{range === 'all' ? '全部记录' : (from + ' 至 ' + to)}} · {{scope === 'all' ? '全家' : memberName}}</view>
+    <view class="sum">¥ {{total}}</view>
+    <view class="muted">{{count}} 次就诊填了花费</view>
+  </view>
+
+  <block wx:if="{{count}}">
+    <view class="section-title">按类别</view>
+    <view class="card">
+      <view wx:for="{{cats}}" wx:key="key" class="bar-row">
+        <text class="bar-label">{{item.label}}</text>
+        <view class="bar-track"><view class="bar-fill" style="width: {{item.pct}}%"></view></view>
+        <text class="bar-num">{{item.text}}</text>
+      </view>
+    </view>
+
+    <block wx:if="{{scope === 'all' && members.length > 1}}">
+      <view class="section-title">按家人</view>
+      <view class="card">
+        <view wx:for="{{members}}" wx:key="id" class="bar-row">
+          <text class="bar-label">{{item.name}}</text>
+          <view class="bar-track"><view class="bar-fill alt" style="width: {{item.pct}}%"></view></view>
+          <text class="bar-num">{{item.text}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view class="section-title">明细</view>
+    <view class="card">
+      <view wx:for="{{list}}" wx:key="id" class="item row between" data-id="{{item.id}}" bindtap="goDetail">
+        <view>
+          <view>{{item.hospital}}<text class="muted">{{item.dept ? ' · ' + item.dept : ''}}</text></view>
+          <view class="muted">{{item.date}}{{scope === 'all' ? ' · ' + item.member : ''}}</view>
+        </view>
+        <text>{{item.text}}</text>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty">这段时间还没有填过花费。<view>在「记一笔」里展开「分类填写」就能记。</view></view>
+</view>

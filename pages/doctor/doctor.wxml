@@ -1,0 +1,21 @@
+<view class="dwrap">
+  <view class="dtitle">{{name}} 目前在吃的药</view>
+  <view class="muted">整理于 {{today}} · 由本人在「一家医记」里记录</view>
+
+  <view class="dsec">药物（{{rx.length}}）</view>
+  <view wx:if="{{!rx.length}}" class="muted none">没有在用的药物</view>
+  <view wx:for="{{rx}}" wx:key="name" class="ditem">
+    <view class="dname"><text class="dtag {{item.type}}">{{item.tag}}</text>{{item.name}}</view>
+    <view wx:if="{{item.usage}}" class="duse">{{item.usage}}</view>
+    <view class="muted small">{{item.from}}</view>
+  </view>
+
+  <view class="dsec">营养补剂（{{supp.length}}）</view>
+  <view wx:if="{{!supp.length}}" class="muted none">没有</view>
+  <view wx:for="{{supp}}" wx:key="name" class="ditem">
+    <view class="dname">{{item.name}}<text wx:if="{{item.brand}}" class="dspec"> {{item.brand}}</text></view>
+    <view wx:if="{{item.dose}}" class="duse">{{item.dose}}</view>
+    <view wx:if="{{item.daily}}" class="muted small">{{item.daily}}</view>
+    <view class="muted small">{{item.since ? item.since + ' 开始' : ''}}{{item.since && item.note ? ' · ' : ''}}{{item.note}}</view>
+  </view>
+</view>

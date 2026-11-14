@@ -1,0 +1,6 @@
+<view class="sr" style="border-radius: {{radius}}; margin-bottom: {{gap}}">
+  <view class="sr-del" style="width: 72px" catchtap="onDelete">{{label}}</view>
+  <view class="sr-body {{anim ? 'anim' : ''}}" style="transform: translateX({{x}}px); background: {{bg}}" bindtouchstart="onStart" bindtouchmove="onMove" bindtouchend="onEnd" bindtouchcancel="onEnd" bindtap="onTapContent">
+    <slot></slot>
+  </view>
+</view>

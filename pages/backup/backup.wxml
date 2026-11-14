@@ -1,0 +1,27 @@
+<view class="wrap">
+  <view class="card">
+    <view class="title">全部家人的记录和健康指标一起备份</view>
+    <view class="muted gap">共 {{recordCount}} 条记录、{{photoCount}} 张照片。照片按原样放进备份，不再压缩。</view>
+    <view wx:if="{{parts.length > 1}}" class="muted gap">照片较多，分成 {{parts.length}} 个包，请逐个发送。每个包都带全部文字记录；导入时不分先后，全部导完照片就齐了。</view>
+  </view>
+
+  <view class="card">
+    <view wx:for="{{parts}}" wx:key="index" class="part row between">
+      <view>
+        <view>{{parts.length > 1 ? '第 ' + (item.index + 1) + ' 包' : '备份包'}}</view>
+        <view class="muted">{{item.photoCount}} 张照片 · 约 {{item.sizeMB}}MB</view>
+      </view>
+      <view wx:if="{{item.sent}}" class="sent">已发出 ✓</view>
+      <view wx:else class="btn small" data-i="{{item.index}}" bindtap="send">发到微信</view>
+    </view>
+  </view>
+
+  <view wx:if="{{allSent}}" class="card done">全部发完了。</view>
+
+  <view class="section-title">发出后请这样存，才不会丢</view>
+  <view class="card muted tips">
+    <view>1. 建议发到「文件传输助手」。</view>
+    <view>2. 在聊天里点开文件，选「收藏」，或用其他应用打开、存到手机「文件」里。聊天里的文件放久了可能会被微信清理。</view>
+    <view>3. 换手机后：打开一家医记 ›「我的」›「导入备份」，把这些包都选上。</view>
+  </view>
+</view>

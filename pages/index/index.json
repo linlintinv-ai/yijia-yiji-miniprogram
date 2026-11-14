@@ -1,1 +1,1 @@
-{ "navigationBarTitleText": "一家医记" }
+{"navigationBarTitleText": "一家医记", "usingComponents": {"swipe-row": "/components/swipe-row/swipe-row"}}

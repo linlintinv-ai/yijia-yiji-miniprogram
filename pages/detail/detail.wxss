@@ -1,9 +1,31 @@
 .big { font-size: 40rpx; font-weight: 600; margin: 8rpx 0; }
-.line { display: flex; margin-top: 14rpx; }
-.line .label { width: 160rpx; flex-shrink: 0; color: #8A8578; }
+.line { display: flex; align-items: center; margin-top: 14rpx; }
+.line .label { width: 160rpx; flex-shrink: 0; color: #8C8587; }
+.line .tag { margin: 0; }
+.cal { margin-left: auto; color: #D97A86; font-size: 26rpx; }
 .tags { margin-top: 12rpx; }
 .para { display: block; margin-top: 12rpx; line-height: 1.7; white-space: pre-wrap; }
 .photos { display: flex; flex-wrap: wrap; }
-.photo { width: 196rpx; height: 196rpx; margin: 0 12rpx 12rpx 0; border-radius: 12rpx; }
+.photo { width: 196rpx; height: 196rpx; margin: 0 12rpx 12rpx 0; border-radius: 12rpx; overflow: hidden; background: #F1E7E8; }
+.photo image { width: 100%; height: 100%; }
+.money { font-weight: 600; }
+.cost-row { margin-top: 10rpx; }
+.stars { margin-bottom: 8rpx; }
+.star { font-size: 40rpx; color: #EBDCDE; margin-right: 8rpx; }
+.star.on { color: #D97A86; }
 .actions { display: flex; gap: 20rpx; margin-top: 40rpx; }
 .actions .btn { flex: 1; }
+/* 0.5.0 记成指标 */
+.lk { padding: 18rpx 0; border-bottom: 1rpx solid #F1E7E8; }
+.outx { color: #C8701E; font-size: 26rpx; }
+.link { color: #D97A86; }
+.tm { padding-top: 18rpx; }
+.mask { position: fixed; left: 0; right: 0; top: 0; bottom: 0; background: rgba(0,0,0,0.35); z-index: 20; display: flex; align-items: flex-end; }
+.sheet { width: 100%; background: #fff; border-radius: 28rpx 28rpx 0 0; padding: 28rpx 28rpx calc(28rpx + env(safe-area-inset-bottom)); box-sizing: border-box; }
+.sheet-head { margin-bottom: 8rpx; }
+.sheet-body { max-height: 60vh; }
+.opt { padding: 24rpx 8rpx; border-bottom: 1rpx solid #F1E7E8; }
+.blank { padding: 24rpx 0; line-height: 1.6; }
+.small { font-size: 24rpx; }
+.share { margin-top: 40rpx; }
+.share + .actions { margin-top: 20rpx; }

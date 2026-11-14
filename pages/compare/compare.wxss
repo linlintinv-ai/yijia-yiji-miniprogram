@@ -1,0 +1,10 @@
+.cmp { display: flex; padding: 20rpx 16rpx 0; gap: 16rpx; }
+.col { flex: 1; min-width: 0; background: #FBF6F6; border-radius: 16rpx; padding: 16rpx; box-sizing: border-box; }
+.chead { margin-bottom: 12rpx; }
+.cdate { font-size: 30rpx; font-weight: 600; }
+.cphoto { margin-bottom: 12rpx; border-radius: 10rpx; overflow: hidden; background: #F1E7E8; }
+.cphoto image { width: 100%; display: block; }
+.cres { display: block; font-size: 24rpx; line-height: 1.6; white-space: pre-wrap; margin-top: 8rpx; }
+.nophoto { padding: 40rpx 0; text-align: center; }
+.small { font-size: 22rpx; }
+.cnote { padding: 24rpx 28rpx 60rpx; }

@@ -1,0 +1,32 @@
+.field { display: flex; align-items: center; padding: 22rpx 0; border-bottom: 1rpx solid #F1E7E8; }
+.field .label { width: 160rpx; flex-shrink: 0; color: #6E6668; }
+.field input { flex: 1; }
+.field .num { flex: 1; text-align: center; background: #FFFFFF; border-radius: 12rpx; padding: 10rpx 0; }
+.to { margin: 0 20rpx; }
+.hint { font-size: 24rpx; margin-top: 14rpx; line-height: 1.6; }
+.ta { width: 100%; min-height: 80rpx; background: #FFFFFF; border-radius: 12rpx; padding: 16rpx; box-sizing: border-box; }
+.gap { margin-top: 20rpx; }
+.field input.num { height: 68rpx; line-height: 68rpx; padding: 0; }
+/* 0.5.0 组合指标子项 */
+.irow { padding: 12rpx 0; border-bottom: 1rpx solid #F1E7E8; }
+.iname { flex: 1.4; height: 68rpx; line-height: 68rpx; background: #fff; border-radius: 12rpx; padding: 0 16rpx; box-sizing: border-box; }
+.iunit { flex: 1; height: 68rpx; line-height: 68rpx; background: #fff; border-radius: 12rpx; padding: 0 16rpx; margin-left: 12rpx; box-sizing: border-box; }
+.idel { width: 56rpx; text-align: center; color: #8C8587; font-size: 40rpx; }
+.addi { padding: 20rpx 0; }
+.link { color: #D97A86; }
+.tl { border-bottom: none; }
+.label.wide { width: auto; flex: 1; }
+.sw { padding: 6rpx 28rpx; border-radius: 999rpx; background: #fff; color: #8C8587; }
+.sw.on { background: #F3C5C9; color: #2B2A27; }
+.tipbox { background: #FDF0F1; border-left: 8rpx solid #F3C5C9; border-radius: 12rpx; padding: 18rpx 20rpx; margin-bottom: 20rpx; font-size: 26rpx; }
+.tbtn { color: #D97A86; white-space: nowrap; margin-left: 16rpx; }
+.iup { width: 48rpx; text-align: center; color: #D97A86; font-size: 30rpx; }
+.iup.off { color: #EBDCDE; }
+.top0 { margin-top: 0; }
+.mask { position: fixed; left: 0; right: 0; top: 0; bottom: 0; background: rgba(0,0,0,0.35); z-index: 20; display: flex; align-items: flex-end; }
+.sheet { width: 100%; background: #fff; border-radius: 28rpx 28rpx 0 0; padding: 28rpx 28rpx calc(28rpx + env(safe-area-inset-bottom)); box-sizing: border-box; }
+.sheet-head { margin-bottom: 8rpx; }
+.sheet-body { max-height: 60vh; }
+.opt { padding: 24rpx 8rpx; border-bottom: 1rpx solid #F1E7E8; }
+.opt .sub { max-width: 55%; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.small { font-size: 24rpx; }

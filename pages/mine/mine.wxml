@@ -1,28 +1,66 @@
 <view class="wrap">
+  <view class="section-title">待办{{openCount ? ' · ' + openCount + ' 件没做' : ''}}</view>
+  <view class="card">
+    <view class="chips">
+      <text wx:for="{{todoTypes}}" wx:key="key" class="chip {{todoType === item.key ? 'on' : ''}}" data-k="{{item.key}}" bindtap="setTodoType">{{item.label}}</text>
+    </view>
+    <view wx:if="{{!todos.length}}" class="muted blank">没有待办。就诊记录里填了「下次复查」会自动出现在这里。</view>
+    <swipe-row wx:for="{{todos}}" wx:key="id" key="{{item.id}}" bind:tapitem="tapTodo" bind:delete="delTodo">
+    <view class="todo row">
+      <view class="check" data-id="{{item.id}}" data-done="{{item.done}}" catchtap="checkTodo"></view>
+      <view class="tbody">
+        <view class="ttitle">{{item.title}}</view>
+        <view class="tmeta">
+          <text class="tag">{{item.typeLabel}}</text>
+          <text wx:if="{{item.due}}" class="tag {{item.overdue ? 'warn' : 'gray'}}">{{item.overdue ? '已过期 ' : ''}}{{item.due}}</text>
+          <text wx:if="{{item.who}}" class="muted small">{{item.who}}</text>
+        </view>
+      </view>
+    </view>
+    </swipe-row>
+    <view class="row between foot">
+      <text class="link" bindtap="newTodo">＋ 新建待办</text>
+      <text wx:if="{{doneTodos.length}}" class="muted small" bindtap="toggleShowDone">已完成 {{doneTodos.length}} 条 {{showDone ? '收起' : '›'}}</text>
+    </view>
+    <block wx:if="{{showDone}}">
+      <swipe-row wx:for="{{doneTodos}}" wx:key="id" key="{{item.id}}" bind:tapitem="tapTodo" bind:delete="delTodo">
+      <view class="todo row done">
+        <view class="check on" data-id="{{item.id}}" data-done="{{item.done}}" catchtap="checkTodo">✓</view>
+        <view class="tbody">
+          <view class="ttitle">{{item.title}}</view>
+          <view class="muted small">{{item.typeLabel}}{{item.due ? ' · ' + item.due : ''}}{{item.who ? ' · ' + item.who : ''}}</view>
+        </view>
+      </view>
+      </swipe-row>
+    </block>
+  </view>
+
   <view class="section-title">家人 · 点选切换，长按改名或删除</view>
   <view class="card">
     <view wx:for="{{members}}" wx:key="id" class="member row between" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="switchMember" bindlongpress="editMember">
       <text class="{{item.id === currentId ? 'on' : ''}}">{{item.id === currentId ? '● ' : ''}}{{item.name}}</text>
       <text class="muted">{{item.count}} 条</text>
     </view>
-    <view class="add" bindtap="addMember">＋ 添加家人</view>
-  </view>
-
-  <view class="section-title">记录</view>
-  <view class="card">
-    <view class="entry row between" bindtap="goDrugs"><text>用药历史</text><text class="muted">按药名查看 ›</text></view>
+    <view class="link add" bindtap="addMember">＋ 添加家人</view>
   </view>
 
   <view class="section-title">备份 · 数据只在这台手机里</view>
   <view class="card">
-    <view class="muted tip">上次备份：{{lastBackup || '还没备份过'}}。换手机或删除小程序前请先备份。</view>
-    <view class="btn" bindtap="exportBackup">导出备份，发到文件传输助手</view>
-    <view class="btn ghost gap" bindtap="importBackup">从聊天记录导入备份</view>
+    <view wx:if="{{space}}" class="space">
+      <view class="row between"><text>已用空间</text><text class="{{space.warn ? 'warn-text' : 'muted'}}">{{space.usedMB}}MB / 200MB · {{space.photoCount}} 张照片</text></view>
+      <view class="space-track"><view class="space-fill {{space.warn ? 'warn' : ''}}" style="width: {{space.percent}}%"></view></view>
+      <view wx:if="{{space.warn}}" class="warn-text tip">空间快满了：请先导出备份，再删掉一些不需要的旧照片。</view>
+    </view>
+    <view wx:if="{{space && space.textWarn}}" class="warn-text tip">文字记录已用 {{space.textMB}}MB / {{space.textLimitMB}}MB（微信给文字记录的上限），快满了会存不进去，请先备份。</view>
+    <view class="muted tip">上次备份：{{lastBackup || '还没备份过'}}<text wx:if="{{unsaved}}" class="warn-text">，之后有 {{unsaved}} 处改动未备份</text>。体验版的数据只在这台手机里，删除小程序或换手机前一定要先备份。</view>
+    <view class="btn" bindtap="exportBackup">导出备份，发到微信</view>
+    <view class="btn ghost gap" bindtap="importBackup">从微信聊天导入备份</view>
   </view>
 
   <view class="section-title">关于</view>
   <view class="card muted about">
     <view>一家医记只做记录：所有内容只保存在你的手机本地，开发者看不到，也不会上传到任何服务器。</view>
     <view class="gap-s">本工具不提供诊断、报告解读或用药建议。身体不适请及时就医，用药请遵医嘱。</view>
+    <view class="gap-s">版本 {{version}}</view>
   </view>
 </view>

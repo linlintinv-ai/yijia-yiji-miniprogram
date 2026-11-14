@@ -1,0 +1,15 @@
+.seg { display: flex; background: #FBF6F6; border-radius: 999rpx; padding: 6rpx; margin-bottom: 20rpx; }
+.seg-i { flex: 1; text-align: center; padding: 14rpx 0; border-radius: 999rpx; color: #8C8587; }
+.seg-i.on { background: #F3C5C9; color: #2B2A27; font-weight: 600; }
+.field { display: flex; align-items: center; padding: 22rpx 0; border-bottom: 1rpx solid #F1E7E8; }
+.field.col { flex-direction: column; align-items: stretch; border-bottom: none; }
+.field.col .label { margin-bottom: 12rpx; }
+.field .label { width: 160rpx; flex-shrink: 0; color: #6E6668; }
+.box { background: #FFFFFF; border-radius: 12rpx; padding: 16rpx; box-sizing: border-box; width: 100%; }
+.ta { min-height: 80rpx; }
+.acts { padding: 20rpx 0; border-bottom: 1rpx solid #F1E7E8; }
+.link { color: #D97A86; }
+.tip { margin: 0 8rpx 24rpx; font-size: 24rpx; line-height: 1.6; }
+.gap { margin-top: 20rpx; }
+/* 0.4.1：输入框给足高度，避免文字被裁切 */
+input.box { height: 88rpx; line-height: 88rpx; padding: 0 20rpx; }

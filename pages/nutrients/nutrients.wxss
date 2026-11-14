@@ -1,0 +1,6 @@
+.head { margin: 0 8rpx 20rpx; line-height: 1.6; }
+.nrow { padding: 20rpx 0; border-bottom: 1rpx solid #F1E7E8; }
+.nname { font-size: 30rpx; }
+.namt { font-size: 32rpx; font-weight: 600; }
+.small { font-size: 24rpx; margin-top: 4rpx; }
+.foot { margin: 16rpx 8rpx; line-height: 1.6; }

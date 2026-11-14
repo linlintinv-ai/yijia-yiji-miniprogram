@@ -1,1 +1,2 @@
-.box { background: #fff; border-radius: 16rpx; padding: 22rpx 28rpx; margin-bottom: 12rpx; }
+.box { background: #FBF6F6; border-radius: 16rpx; padding: 22rpx 28rpx; margin-bottom: 12rpx; }
+input.box { height: 92rpx; line-height: 92rpx; padding: 0 28rpx; box-sizing: border-box; }

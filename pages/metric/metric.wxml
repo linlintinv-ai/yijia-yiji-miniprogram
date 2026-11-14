@@ -1,0 +1,128 @@
+<view class="wrap" wx:if="{{m}}" bindtouchstart="onPageTouchStart" bindtouchend="onPageTouchEnd">
+  <view wx:if="{{pos}}" class="switcher row between">
+    <text class="arrow {{hasPrev ? '' : 'off'}}" bindtap="prev">‹</text>
+    <view class="sw-mid">
+      <view class="sw-name">{{m.name}}</view>
+      <view class="muted small">{{pos}} · 左右滑动切换指标</view>
+    </view>
+    <text class="arrow {{hasNext ? '' : 'off'}}" bindtap="next">›</text>
+  </view>
+
+  <view class="row between head">
+    <text class="muted">{{isGroup ? m.items.length + ' 个子项' : '单位 ' + (m.unit || '—')}}{{range ? ' · 参考范围 ' + range : ''}}</text>
+    <text class="link" bindtap="settings">设置</text>
+  </view>
+
+  <!-- ========== 单值 / 血压 ========== -->
+  <block wx:if="{{!isGroup}}">
+    <view class="seg">
+      <text wx:for="{{ranges}}" wx:key="d" class="seg-i {{days === item.d ? 'on' : ''}}" data-d="{{item.d}}" bindtap="setDays">{{item.label}}</text>
+    </view>
+    <scroll-view wx:if="{{scenes.length}}" scroll-x class="scenes" enable-flex bindtouchstart="noSwipe">
+      <text class="sc {{scene === '' ? 'on' : ''}}" data-s="" bindtap="setScene">全部</text>
+      <text wx:for="{{scenes}}" wx:key="*this" class="sc {{scene === item ? 'on' : ''}}" data-s="{{item}}" bindtap="setScene">{{item}}</text>
+    </scroll-view>
+    <view class="card">
+      <view wx:if="{{empty}}" class="empty small-empty">这段时间还没有记录</view>
+      <block wx:else>
+        <view class="tip">{{tip || '点曲线上的点看具体数值'}}</view>
+        <canvas type="2d" id="chart" class="chart" bindtouchstart="onTouch" bindtouchmove="onTouch"></canvas>
+        <view wx:if="{{isBp}}" class="legend"><text class="dot a"></text>高压　<text class="dot b"></text>低压　<text class="dot r"></text>超出参考范围</view>
+        <view wx:else class="legend"><text class="dot r"></text>超出参考范围　<text class="band"></text>参考范围</view>
+      </block>
+    </view>
+    <view wx:if="{{sum}}" class="card stats">
+      <view class="st"><view class="muted">次数</view><view class="sv">{{sum.count}}</view></view>
+      <view class="st"><view class="muted">平均</view><view class="sv">{{sum.avg}}</view></view>
+      <view class="st" wx:if="{{!isBp}}"><view class="muted">最低</view><view class="sv">{{sum.min}}</view></view>
+      <view class="st" wx:if="{{!isBp}}"><view class="muted">最高</view><view class="sv">{{sum.max}}</view></view>
+      <view class="st"><view class="muted">超出参考</view><view class="sv {{sum.out ? 'out' : ''}}">{{sum.out}}</view></view>
+    </view>
+  </block>
+
+  <!-- ========== 组合指标 ========== -->
+  <block wx:else>
+    <view class="seg">
+      <text wx:if="{{timeline}}" class="seg-i {{mode === 'cmp' ? 'on' : ''}}" data-m="cmp" bindtap="setMode">按次对比</text>
+      <text wx:else class="seg-i {{mode === 'one' ? 'on' : ''}}" data-m="one" bindtap="setMode">本次</text>
+      <text class="seg-i {{mode === 'all' ? 'on' : ''}}" data-m="all" bindtap="setMode">历次对比（按日期）</text>
+    </view>
+
+    <view wx:if="{{empty}}" class="card"><view class="empty small-empty">还没有记录<view>点下方「＋ 记一组」，照着报告填</view></view></view>
+
+    <block wx:elif="{{mode === 'cmp'}}">
+      <view class="muted small pick-hint">选要叠在一起看的几次（最多 4 次）</view>
+      <scroll-view scroll-x class="scenes" enable-flex bindtouchstart="noSwipe">
+        <text wx:for="{{dates}}" wx:key="id" class="sc {{cmpSel[item.id] ? 'on' : ''}}" data-id="{{item.id}}" bindtap="toggleCmp">{{item.text}}</text>
+      </scroll-view>
+      <view class="card">
+        <view class="legend2">
+          <text wx:for="{{cmpCols}}" wx:key="id" class="lg"><text class="kdot" style="background:{{item.color}}"></text>{{item.label}}</text>
+        </view>
+        <view class="tip">{{tip || '点曲线上的点看具体数值'}}</view>
+        <canvas type="2d" id="chart" class="chart" bindtouchstart="onTouch" bindtouchmove="onTouch"></canvas>
+        <view class="legend"><text class="dot r"></text>超出该次报告参考范围</view>
+        <view class="tbl">
+          <view class="tr th"><text class="c1">时间点</text><text wx:for="{{cmpCols}}" wx:key="id" class="cc" style="color:{{item.color}}">{{item.label}}</text></view>
+          <view wx:for="{{cmpRows}}" wx:for-item="row" wx:key="key" class="tr">
+            <text class="c1">{{row.name}}</text>
+            <view wx:for="{{row.cells}}" wx:for-item="c" wx:key="index" class="cc">
+              <view class="{{c.out ? 'out' : ''}} cv">{{c.value || '—'}}</view>
+              <view class="muted u">{{c.range ? '参考 ' + c.range : ''}}</view>
+            </view>
+          </view>
+        </view>
+        <view class="muted small foot-note">每一次按当次报告的参考范围标注；橙色只作标记，不作判断。</view>
+      </view>
+    </block>
+
+    <block wx:elif="{{mode === 'one'}}">
+      <scroll-view scroll-x class="scenes" enable-flex scroll-into-view="d{{cur}}" bindtouchstart="noSwipe">
+        <text wx:for="{{dates}}" wx:key="i" id="d{{item.i}}" class="sc {{cur === item.i ? 'on' : ''}}" data-i="{{item.i}}" bindtap="pickDate">{{item.text}}</text>
+      </scroll-view>
+      <view class="card">
+        <block wx:if="{{chartOne}}">
+          <view class="tip">{{tip || '点曲线上的点看具体数值'}}</view>
+          <canvas type="2d" id="chart" class="chart" bindtouchstart="onTouch" bindtouchmove="onTouch"></canvas>
+          <view class="legend"><text class="dot r"></text>超出报告参考范围</view>
+        </block>
+        <view wx:else class="muted small note-units">各子项单位不同，只列数值，看变化请用「历次对比」。</view>
+        <view class="tbl">
+          <view class="tr th"><text class="c1">项目</text><text class="c2">结果</text><text class="c3">参考范围</text></view>
+          <view wx:for="{{rows}}" wx:key="key" class="tr">
+            <text class="c1">{{item.name}}</text>
+            <text class="c2 {{item.out ? 'out' : ''}}">{{item.value}} <text class="muted u">{{item.unit}}</text></text>
+            <text class="c3 muted">{{item.range || '—'}}</text>
+          </view>
+        </view>
+        <view wx:if="{{rows.length}}" class="muted small foot-note">橙色为超出报告参考范围，仅作标记，不作判断。</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="keys">
+        <text wx:for="{{items}}" wx:key="key" class="key {{selKeys[item.key] ? 'on' : ''}}" style="{{selKeys[item.key] ? 'border-color:' + item.color : ''}}" data-k="{{item.key}}" bindtap="toggleKey"><text class="kdot" style="background:{{item.color}}"></text>{{item.name}}</text>
+      </view>
+      <view class="card">
+        <view class="tip">{{tip || '点线上的点看具体数值；只选一项时显示参考范围色带'}}</view>
+        <canvas type="2d" id="chart" class="chart" bindtouchstart="onTouch" bindtouchmove="onTouch"></canvas>
+        <view class="legend"><text class="dot r"></text>超出报告参考范围</view>
+      </view>
+    </block>
+  </block>
+
+  <view wx:if="{{list.length}}" class="section-title">记录 · 点一条可修改</view>
+  <view wx:if="{{list.length}}" class="card" bindtouchstart="noSwipe">
+    <swipe-row wx:for="{{list}}" wx:key="id" key="{{item.id}}" bind:tapitem="tapReading" bind:delete="delReading">
+    <view class="rd row between">
+      <view>
+        <view>{{item.when}}<text class="muted">{{item.scene ? ' · ' + item.scene : ''}}</text></view>
+        <view wx:if="{{item.note}}" class="muted small">{{item.note}}</view>
+        <view wx:if="{{item.recordId}}" class="rec-link small" data-id="{{item.recordId}}" catchtap="goRecord">来自就诊记录 ›</view>
+      </view>
+      <text class="v {{item.out ? 'out' : ''}} {{isGroup ? 'vg' : ''}}">{{item.value}}</text>
+    </view>
+    </swipe-row>
+  </view>
+</view>
+<view class="savebar"><view class="btn" bindtap="add">{{isGroup ? '＋ 记一组' : '＋ 记一次'}}</view></view>

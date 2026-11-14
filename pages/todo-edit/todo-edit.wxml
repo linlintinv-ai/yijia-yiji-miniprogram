@@ -1,0 +1,40 @@
+<view class="wrap">
+  <view class="seg">
+    <text wx:for="{{types}}" wx:key="key" class="seg-i {{type === item.key ? 'on' : ''}}" data-k="{{item.key}}" bindtap="setType">{{item.label}}</text>
+  </view>
+
+  <view class="card">
+    <view class="field col">
+      <text class="label">要做什么 *</text>
+      <input class="box" value="{{title}}" data-f="title" bindinput="onInput" focus="{{!id}}" placeholder="{{type === 'review' ? '如 邵逸夫医院 生殖科' : (type === 'exam' ? '如 甲功复查、B超' : '如 二甲双胍 2 盒')}}"/>
+    </view>
+    <picker wx:if="{{memberNames.length > 1}}" range="{{memberNames}}" value="{{memberIndex}}" bindchange="onMember">
+      <view class="field"><text class="label">给谁</text><text>{{memberNames[memberIndex]}} ›</text></view>
+    </picker>
+    <picker mode="date" value="{{due}}" data-f="due" bindchange="onPick">
+      <view class="field"><text class="label">日期</text><text class="{{due ? '' : 'muted'}}">{{due || '选填'}}</text></view>
+    </picker>
+    <block wx:if="{{due}}">
+      <picker mode="time" value="{{time || '09:00'}}" data-f="time" bindchange="onPick">
+        <view class="field"><text class="label">时间</text><text class="{{time ? '' : 'muted'}}">{{time || '选填'}}</text></view>
+      </picker>
+      <view class="row between acts">
+        <text class="link" bindtap="addCalendar">加到手机日历（前一晚 8 点提醒）</text>
+        <text class="muted" bindtap="clearDue">清除日期</text>
+      </view>
+    </block>
+    <view class="field col">
+      <text class="label">备注</text>
+      <textarea class="box ta" auto-height maxlength="300" value="{{note}}" data-f="note" bindinput="onInput" placeholder="选填，如 要空腹、带上次的片子"/>
+    </view>
+  </view>
+
+  <view wx:if="{{suppId}}" class="muted tip" bindtap="goSupp">这条是按「长期在吃」的剩余量估算自动生成的。补货后去那里把「还剩」改成新数量，这条会自动消失。去修改 ›</view>
+  <view wx:elif="{{auto}}" class="muted tip" bindtap="goRecord">这条是根据就诊记录里的「下次复查」自动生成的，改记录里的日期会同步过来。查看那次就诊 ›</view>
+
+  <view class="btn" bindtap="save">保存</view>
+  <block wx:if="{{id}}">
+    <view class="btn ghost gap" bindtap="toggleDone">{{done ? '标记为未完成' : '标记为已完成'}}</view>
+    <view class="btn danger gap" bindtap="remove">删除</view>
+  </block>
+</view>

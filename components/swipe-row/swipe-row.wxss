@@ -1,0 +1,4 @@
+.sr { position: relative; overflow: hidden; }
+.sr-del { position: absolute; right: 0; top: 0; bottom: 0; background: #D9534F; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 28rpx; }
+.sr-body { position: relative; z-index: 1; }
+.sr-body.anim { transition: transform 0.2s ease; }

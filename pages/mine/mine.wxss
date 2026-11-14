@@ -1,8 +1,26 @@
-.member { padding: 22rpx 0; border-bottom: 1rpx solid #F0EFEC; }
-.member .on { color: #2F5D50; font-weight: 600; }
-.add { padding-top: 22rpx; color: #2F5D50; }
-.entry { padding: 6rpx 0; }
+.chips { margin-bottom: 8rpx; }
+.chip { display: inline-block; padding: 8rpx 24rpx; margin: 0 12rpx 8rpx 0; border-radius: 999rpx; background: #FFFFFF; color: #8C8587; font-size: 26rpx; }
+.chip.on { background: #F3C5C9; color: #2B2A27; font-weight: 600; }
+.blank { font-size: 26rpx; padding: 16rpx 0; line-height: 1.6; }
+.todo { align-items: flex-start; padding: 20rpx 0; border-bottom: 1rpx solid #F1E7E8; }
+.check { width: 40rpx; height: 40rpx; border: 3rpx solid #D97A86; border-radius: 50%; margin: 4rpx 20rpx 0 0; flex-shrink: 0; box-sizing: border-box; text-align: center; line-height: 34rpx; font-size: 24rpx; color: #fff; }
+.check.on { background: #D97A86; }
+.tbody { flex: 1; }
+.ttitle { font-size: 30rpx; }
+.done .ttitle { color: #8C8587; text-decoration: line-through; }
+.tmeta { margin-top: 4rpx; }
+.small { font-size: 24rpx; }
+.foot { padding-top: 20rpx; }
+.link { color: #D97A86; }
+.member { padding: 22rpx 0; border-bottom: 1rpx solid #F1E7E8; }
+.member .on { color: #D97A86; font-weight: 600; }
+.add { padding-top: 22rpx; }
 .tip { margin-bottom: 20rpx; line-height: 1.6; }
 .gap { margin-top: 20rpx; }
 .about { line-height: 1.7; }
 .gap-s { margin-top: 12rpx; }
+.space { margin-bottom: 20rpx; }
+.space-track { height: 14rpx; background: #F1E7E8; border-radius: 999rpx; overflow: hidden; margin-top: 12rpx; }
+.space-fill { height: 100%; background: #D97A86; }
+.space-fill.warn { background: #E08A2E; }
+.warn-text { color: #C8701E; font-size: 26rpx; }

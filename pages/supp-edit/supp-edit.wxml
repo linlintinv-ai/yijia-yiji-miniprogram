@@ -1,0 +1,102 @@
+<view class="wrap">
+  <view class="seg kseg">
+    <text wx:for="{{kinds}}" wx:key="key" class="seg-i {{kind === item.key ? 'on' : ''}}" data-k="{{item.key}}" bindtap="setKind">{{item.label}}</text>
+  </view>
+  <view class="card">
+    <view class="field"><text class="label">名称 *</text><input class="in" value="{{name}}" data-f="name" bindinput="onInput" focus="{{!id}}" placeholder="{{kind === 'otc' ? '如 布洛芬、氯雷他定' : '如 钙片、辅酶 Q10、维生素 D'}}"/></view>
+    <view class="field"><text class="label">品牌</text><input class="in" value="{{brand}}" data-f="brand" bindinput="onInput" placeholder="选填"/></view>
+    <picker wx:if="{{memberNames.length > 1}}" range="{{memberNames}}" value="{{memberIndex}}" bindchange="onMember">
+      <view class="field"><text class="label">谁在吃</text><text>{{memberNames[memberIndex]}} ›</text></view>
+    </picker>
+  </view>
+
+  <view class="section-title">怎么吃 · 照说明书或医生说的填（每次几{{unit}}）</view>
+  <view class="card">
+    <view class="field">
+      <text class="label">每次</text>
+      <input class="in num" type="digit" value="{{dose}}" data-f="dose" bindinput="onInput" placeholder="如 1"/>
+      <picker range="{{units}}" value="{{unitIndex}}" bindchange="onUnit"><text class="unit">{{unit}} ›</text></picker>
+    </view>
+    <view class="field col">
+      <text class="label">什么时候吃（可多选）</text>
+      <view><text wx:for="{{times}}" wx:key="t" class="tag {{item.on ? '' : 'gray'}} tt" data-i="{{index}}" bindtap="toggleTime">{{item.t}}</text></view>
+    </view>
+    <picker mode="date" value="{{startDate}}" data-f="startDate" bindchange="onPick">
+      <view class="field"><text class="label">开始吃</text><text class="{{startDate ? '' : 'muted'}}">{{startDate || '选填'}}</text></view>
+    </picker>
+    <view class="field col">
+      <text class="label">备注</text>
+      <textarea class="ta" auto-height maxlength="200" value="{{note}}" data-f="note" bindinput="onInput" placeholder="如 饭后吃、和铁剂隔开 2 小时"/>
+    </view>
+  </view>
+
+  <block wx:if="{{kind === 'supp'}}">
+    <view wx:if="{{!ingOpen}}" class="ing-open" bindtap="openIng">＋ 添加成分<text class="muted small">（选填：比如每片含钙 600mg，可自动算每日量）</text></view>
+    <block wx:else>
+      <view class="section-title">成分 · 每份（每{{unit}}）含多少，选填</view>
+      <view class="card">
+        <view wx:for="{{ings}}" wx:key="index" class="ing row">
+          <input class="ing-name" value="{{item.name}}" data-i="{{index}}" data-f="name" bindinput="onIng" placeholder="成分，如 钙"/>
+          <input class="ing-amt" type="digit" value="{{item.amount}}" data-i="{{index}}" data-f="amount" bindinput="onIng" placeholder="剂量"/>
+          <picker range="{{ingUnits}}" value="{{item.ui}}" data-i="{{index}}" bindchange="onIngUnit"><text class="ing-unit">{{item.unit}} ›</text></picker>
+          <text class="ing-del" data-i="{{index}}" bindtap="delIng">×</text>
+        </view>
+        <view class="link addi" bindtap="addIng">＋ 再加一种成分</view>
+        <view wx:if="{{daily.length}}" class="daily">
+          <text class="muted small">每日量（每份 × 每次 {{dose}}{{unit}} × 每天 次数）：</text>
+          <view><text wx:for="{{daily}}" wx:key="name" class="tag">{{item.name}} {{item.text}}</text></view>
+        </view>
+        <view wx:else class="muted small hint">填好成分、每次份数和每天几次后，这里会显示每种成分的每日量。只做计算，不判断多少合适。</view>
+      </view>
+    </block>
+  </block>
+
+  <view class="section-title">快吃完提醒 · 选填</view>
+  <view class="card">
+    <view class="field">
+      <text class="label">还剩</text>
+      <input class="in num" type="digit" value="{{stock}}" data-f="stock" bindinput="onInput" placeholder="如 60"/>
+      <text class="muted">{{unit}}</text>
+    </view>
+    <view class="field">
+      <text class="label">提前几天</text>
+      <input class="in num" type="number" value="{{remindDays}}" data-f="remindDays" bindinput="onInput" placeholder="7"/>
+      <text class="muted">天提醒</text>
+    </view>
+    <view class="muted hint">{{stockText || '按「每次 × 每天几次」估算哪天吃完，提前这几天自动在「我的 › 待办」加一条「待买药」。补货后把「还剩」改成新数量即可。'}}</view>
+  </view>
+
+  <view class="section-title">状态</view>
+  <view class="card">
+    <view class="seg">
+      <text class="seg-i {{status !== 'off' ? 'on' : ''}}" data-s="on" bindtap="setStatus">在吃</text>
+      <text class="seg-i {{status === 'off' ? 'on' : ''}}" data-s="off" bindtap="setStatus">已停</text>
+    </view>
+    <block wx:if="{{status === 'off'}}">
+      <picker mode="date" value="{{stopDate}}" data-f="stopDate" bindchange="onPick">
+        <view class="field"><text class="label">停用日期</text><text>{{stopDate}}</text></view>
+      </picker>
+      <view class="field"><text class="label">原因</text><input class="in" value="{{stopReason}}" data-f="stopReason" bindinput="onInput" placeholder="选填，如 医生让停、吃完不买了"/></view>
+    </block>
+  </view>
+
+  <block wx:if="{{history.length}}">
+    <view class="section-title">变更记录 · 各个时期吃的量</view>
+    <view class="card tl">
+      <view wx:for="{{history}}" wx:key="index" class="tl-row">
+        <view class="tl-dot {{item.status ? 'st' : ''}}"></view>
+        <view class="tl-body">
+          <view class="muted small">{{item.date}}{{item.status ? ' · 状态' : ' · 剂量'}}</view>
+          <block wx:if="{{item.from}}">
+            <view class="from">{{item.from}}</view>
+            <view class="to">→ {{item.to}}</view>
+          </block>
+          <view wx:else class="to">{{item.text}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="btn" bindtap="save">保存</view>
+  <view wx:if="{{id}}" class="btn danger gap" bindtap="remove">删除</view>
+</view>

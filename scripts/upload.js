@@ -6,7 +6,7 @@ const [,, keyPath, version, desc] = process.argv;
     type: 'miniProgram',
     projectPath: require('path').resolve(__dirname, '..'),
     privateKeyPath: keyPath,
-    ignores: ['node_modules/**/*', 'scripts/**/*', 'README.md', '*.key'],
+    ignores: ['node_modules/**/*', 'scripts/**/*', 'tests/**/*', 'README.md', 'CHANGELOG.md', '*.key'],
   });
   const res = await ci.upload({
     project, version: version || '0.1.0', desc: desc || '第一版',

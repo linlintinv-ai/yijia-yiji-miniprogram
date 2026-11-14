@@ -1,0 +1,23 @@
+<view class="wrap">
+  <view class="muted head">{{memberName}} · 按检查项目归档。长按一项可以「合并到…」另一项（比如 B超 合并到 彩超）。</view>
+  <view wx:if="{{!groups.length}}" class="empty">还没有检查记录<view>在「记一笔」里填检查项目、拍照片就会出现在这里</view></view>
+  <view class="card" wx:if="{{groups.length}}">
+    <view wx:for="{{groups}}" wx:key="key" class="line row between" data-key="{{item.key}}" bindtap="open" bindlongpress="longpress">
+      <view>
+        <view class="name">{{item.name}}<text wx:if="{{item.alias}}" class="muted small"> · 含 {{item.alias}} 个别名</text></view>
+        <view class="muted small">最近 {{item.last}}</view>
+      </view>
+      <text class="muted">{{item.count}} 次 · {{item.photoCount}} 张 ›</text>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{merging}}" class="mask" bindtap="closeMerge">
+  <view class="sheet" catchtap="noop">
+    <view class="row between sheet-head"><text class="title">把「{{merging.name}}」合并到</text><text class="muted" bindtap="closeMerge">取消</text></view>
+    <scroll-view scroll-y class="sheet-body">
+      <view wx:if="{{!targets.length}}" class="muted blank">没有别的检查项目可以合并。</view>
+      <view wx:for="{{targets}}" wx:key="key" class="opt row between" data-key="{{item.key}}" bindtap="pickTarget"><text>{{item.name}}</text><text class="muted small">{{item.count}} 次</text></view>
+    </scroll-view>
+  </view>
+</view>

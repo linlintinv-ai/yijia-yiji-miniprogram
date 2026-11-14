@@ -4,8 +4,11 @@
     <view class="big">{{r.hospital}}</view>
     <view class="muted" wx:if="{{r.dept || r.doctor}}">{{r.dept}}{{r.dept && r.doctor ? ' · ' : ''}}{{r.doctor ? r.doctor + ' 医生' : ''}}</view>
     <view class="line" wx:if="{{r.reason}}"><text class="label">就诊原因</text><text>{{r.reason}}</text></view>
-    <view class="line" wx:if="{{r.nextReview}}"><text class="label">下次复查</text><text class="tag warn">{{r.nextReview}}</text></view>
-    <view class="line" wx:if="{{r.cost}}"><text class="label">花费</text><text>{{r.cost}} 元</text></view>
+    <view class="line" wx:if="{{r.nextReview}}">
+      <text class="label">下次复查</text>
+      <text class="tag warn">{{r.nextReview}}{{r.nextTime ? ' ' + r.nextTime : ''}}</text>
+      <text wx:if="{{futureReview}}" class="cal" bindtap="addCalendar">加到日历</text>
+    </view>
     <view wx:if="{{r.tags.length}}" class="tags"><text wx:for="{{r.tags}}" wx:key="*this" class="tag gray">{{item}}</text></view>
   </view>
 
@@ -32,10 +35,29 @@
     </view>
   </block>
 
-  <block wx:if="{{r.photos.length}}">
-    <view class="section-title">照片 · 点开可放大、长按保存</view>
+  <block wx:if="{{thumbs.length}}">
+    <view class="section-title">照片 · 点开可放大、旋转</view>
     <view class="card photos">
-      <image wx:for="{{r.photos}}" wx:key="*this" src="{{item}}" mode="aspectFill" class="photo" data-src="{{item}}" bindtap="preview"/>
+      <view wx:for="{{thumbs}}" wx:key="src" class="photo" data-i="{{index}}" bindtap="preview">
+        <image src="{{item.src}}" mode="aspectFill" style="transform: rotate({{item.deg}}deg)"/>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{costTotal}}">
+    <view class="section-title">花费</view>
+    <view class="card">
+      <view class="row between"><text>合计</text><text class="money">{{costTotal}} 元</text></view>
+      <view wx:for="{{costs}}" wx:key="label" class="row between cost-row"><text class="muted">{{item.label}}</text><text class="muted">{{item.amount}}</text></view>
+    </view>
+  </block>
+
+  <block wx:if="{{r.exp.stars || r.exp.tags.length || r.exp.text}}">
+    <view class="section-title">就诊体验</view>
+    <view class="card">
+      <view wx:if="{{r.exp.stars}}" class="stars"><text wx:for="{{stars}}" wx:key="*this" class="star {{item <= r.exp.stars ? 'on' : ''}}">★</text></view>
+      <view wx:if="{{r.exp.tags.length}}"><text wx:for="{{r.exp.tags}}" wx:key="*this" class="tag gray">{{item}}</text></view>
+      <text wx:if="{{r.exp.text}}" class="para" user-select>{{r.exp.text}}</text>
     </view>
   </block>
 
@@ -44,8 +66,29 @@
     <view class="card"><text class="para" user-select>{{r.note}}</text></view>
   </block>
 
+  <view class="section-title">记成指标 · 化验结果记进健康指标，可以看曲线</view>
+  <view class="card">
+    <view wx:for="{{linked}}" wx:key="rid" class="lk row between" data-mid="{{item.mid}}" data-rid="{{item.rid}}" bindtap="openLinked">
+      <text>{{item.name}}</text>
+      <text class="{{item.out ? 'outx' : 'muted'}}">{{item.value}} ›</text>
+    </view>
+    <view class="link tm" bindtap="toMetric">＋ 记成指标</view>
+  </view>
+
+  <view class="btn ghost share" bindtap="share">分享给家人（图片 / 文字）</view>
   <view class="actions">
     <view class="btn" bindtap="edit">编辑</view>
     <view class="btn danger" bindtap="remove">删除</view>
+  </view>
+</view>
+
+<view wx:if="{{picking}}" class="mask" bindtap="closePick">
+  <view class="sheet" catchtap="noop">
+    <view class="row between sheet-head"><text class="title">记到哪个指标</text><text class="muted" bindtap="closePick">取消</text></view>
+    <scroll-view scroll-y class="sheet-body">
+      <view wx:if="{{!metrics.length}}" class="muted blank">还没有指标，先去添加一个（比如糖耐量、血脂、甲功）。</view>
+      <view wx:for="{{metrics}}" wx:key="id" class="opt row between" data-id="{{item.id}}" bindtap="pickMetric"><text>{{item.name}}</text><text class="muted small">{{item.sub}}</text></view>
+      <view class="opt link" bindtap="newMetric">＋ 添加新指标</view>
+    </scroll-view>
   </view>
 </view>

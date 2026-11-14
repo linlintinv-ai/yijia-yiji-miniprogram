@@ -1,0 +1,75 @@
+<view class="wrap" wx:if="{{m}}">
+  <view wx:if="{{recordText}}" class="linked row between">
+    <text>关联就诊：{{recordText}}</text>
+    <text class="muted small" bindtap="unlink">取消关联</text>
+  </view>
+
+  <!-- 化验单：一次录入一组 -->
+  <block wx:if="{{isGroup}}">
+    <picker mode="date" value="{{date}}" data-f="date" bindchange="onPick">
+      <view class="datebox {{dateOk ? '' : 'need'}}">
+        <view class="muted small">检查日期（必填）</view>
+        <view class="dval">{{dateOk ? date : '点这里选报告上的日期'}}</view>
+        <view class="muted small">{{dateOk ? (fromRecord ? '已按就诊日期填好，不对可以改' : '点击可修改') : '常是事后补录旧报告，请按报告单上的日期选'}}</view>
+      </view>
+    </picker>
+
+    <view class="section-title">{{m.name}} · 照着报告填，没做的项留空</view>
+    <view class="card">
+      <view class="ghead row"><text class="h1">{{m.timeline ? '时间点' : '项目'}}</text><text class="h2">结果</text><text class="h3">参考范围（按报告）</text></view>
+      <view wx:for="{{rows}}" wx:key="key" id="row{{index}}" class="grow row">
+        <view class="h1">
+          <view class="gn">{{item.name}}</view>
+          <view class="muted u">{{item.unit}}</view>
+        </view>
+        <view class="h2 cell big {{sel && sel.i === index && sel.f === 'v' ? 'on' : ''}}" data-i="{{index}}" data-f="v" bindtap="tapCell">{{item.v || ' '}}</view>
+        <view class="h3 row">
+          <view class="cell sm {{sel && sel.i === index && sel.f === 'low' ? 'on' : ''}}" data-i="{{index}}" data-f="low" bindtap="tapCell">{{item.low || '下限'}}</view>
+          <text class="muted dash">–</text>
+          <view class="cell sm {{sel && sel.i === index && sel.f === 'high' ? 'on' : ''}}" data-i="{{index}}" data-f="high" bindtap="tapCell">{{item.high || '上限'}}</view>
+        </view>
+      </view>
+      <view class="muted small hint">参考范围记在这次结果里，下次自动预填；不同医院范围不同也不影响以前的记录。</view>
+    </view>
+  </block>
+
+  <!-- 单值 / 血压 -->
+  <block wx:else>
+    <view class="card">
+      <view class="big-row" wx:if="{{!isBp}}">
+        <input class="big" type="digit" focus="{{!id}}" value="{{v}}" data-f="v" bindinput="onInput" placeholder="0"/>
+        <text class="unit">{{m.unit}}</text>
+      </view>
+      <view class="big-row" wx:else>
+        <input class="big half" type="number" focus="{{!id}}" value="{{v}}" data-f="v" bindinput="onInput" placeholder="高压"/>
+        <text class="slash">/</text>
+        <input class="big half" type="number" value="{{v2}}" data-f="v2" bindinput="onInput" placeholder="低压"/>
+        <text class="unit">{{m.unit}}</text>
+      </view>
+      <view class="row when">
+        <picker mode="date" value="{{date}}" data-f="date" bindchange="onPick"><text class="pick">{{date}}</text></picker>
+        <picker mode="time" value="{{time}}" data-f="time" bindchange="onPick"><text class="pick">{{time}}</text></picker>
+      </view>
+    </view>
+    <view wx:if="{{scenes.length}}" class="section-title">什么时候测的</view>
+    <view wx:if="{{scenes.length}}" class="card">
+      <text wx:for="{{scenes}}" wx:key="*this" class="tag {{scene === item ? '' : 'gray'}}" data-s="{{item}}" bindtap="pickScene">{{item}}</text>
+    </view>
+  </block>
+
+  <view class="section-title">备注</view>
+  <view class="card">
+    <textarea class="note" auto-height maxlength="300" value="{{note}}" data-f="note" bindinput="onInput" placeholder="{{isGroup ? '选填，如 化验单编号、医生交代' : '选填，如 吃了什么、运动、身体感觉'}}"/>
+  </view>
+
+  <view class="btn" bindtap="save">保存</view>
+  <view wx:if="{{id}}" class="btn danger gap" bindtap="remove">删除这条</view>
+  <view wx:if="{{isGroup && sel}}" class="kb-space"></view>
+</view>
+
+<view wx:if="{{isGroup && sel}}" class="kb">
+  <view class="kb-tip muted small">正在填：{{rows[sel.i].name}} · {{sel.f === 'v' ? '结果' : (sel.f === 'low' ? '参考下限' : '参考上限')}}</view>
+  <view wx:for="{{keys}}" wx:for-item="line" wx:key="index" class="kb-row">
+    <view wx:for="{{line}}" wx:key="*this" class="kb-k {{item.length > 1 ? 'fn' : ''}} {{item === 'next' ? 'go' : ''}}" data-k="{{item}}" bindtap="key" hover-class="kb-hover">{{item === 'del' ? '⌫' : item === 'prev' ? '上一项' : item === 'next' ? '下一项' : item === 'clear' ? '清空' : item === 'hide' ? '收起' : item}}</view>
+  </view>
+</view>

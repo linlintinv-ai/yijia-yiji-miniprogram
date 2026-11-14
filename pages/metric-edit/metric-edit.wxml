@@ -1,0 +1,87 @@
+<view class="wrap">
+  <view wx:if="{{isSingle || !id && !isGroup}}" class="tipbox row between">
+    <text>一次检查有多个时间点？请新建化验单</text>
+    <text class="tbtn" bindtap="goNewGroup">新建化验单 ›</text>
+  </view>
+  <view class="card">
+    <view class="field"><text class="label">名称 *</text><input value="{{name}}" data-f="name" bindinput="onInput" placeholder="{{isGroup ? '如 肝功能、尿常规' : '如 尿酸、体温、步数'}}"/></view>
+    <view wx:if="{{!isGroup}}" class="field"><text class="label">单位</text><input value="{{unit}}" data-f="unit" bindinput="onInput" placeholder="如 μmol/L、℃"/></view>
+    <picker range="{{digitLabels}}" value="{{digits}}" bindchange="onDigits">
+      <view class="field"><text class="label">小数位</text><text>{{digitLabels[digits]}} ›</text></view>
+    </picker>
+  </view>
+
+  <!-- 组合指标：子项 -->
+  <block wx:if="{{isGroup}}">
+    <view class="section-title">子项 · 名称和单位照报告写</view>
+    <view class="card">
+      <view wx:for="{{items}}" wx:key="index" class="irow row">
+        <text class="iup {{index ? '' : 'off'}}" data-i="{{index}}" bindtap="moveUp">↑</text>
+        <input class="iname" value="{{item.name}}" data-i="{{index}}" data-f="name" bindinput="onItem" placeholder="子项名，如 2h"/>
+        <input class="iunit" value="{{item.unit}}" data-i="{{index}}" data-f="unit" bindinput="onItem" placeholder="单位"/>
+        <text class="idel" data-i="{{index}}" bindtap="removeItem">×</text>
+      </view>
+      <view class="link addi" bindtap="addItem">＋ 加一个子项</view>
+      <view class="field tl" bindtap="toggleTimeline">
+        <text class="label wide">子项是时间点</text>
+        <text class="sw {{timeline ? 'on' : ''}}">{{timeline ? '是' : '否'}}</text>
+      </view>
+      <view class="muted hint">像糖耐量（空腹、1h、2h、3h）这样按时间测的选「是」：子项按上面的顺序当作时间点，可以几次叠在一起对比。用 ↑ 调整顺序。参考范围不在这里填，每次记一组时按当次报告填。</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="section-title">参考范围 · 选填，按报告或医生给的目标填</view>
+    <view class="card">
+      <view class="field"><text class="label">{{isBp ? '高压' : '范围'}}</text>
+        <input class="num" type="digit" value="{{low}}" data-f="low" bindinput="onInput" placeholder="最低"/>
+        <text class="muted to">至</text>
+        <input class="num" type="digit" value="{{high}}" data-f="high" bindinput="onInput" placeholder="最高"/>
+      </view>
+      <view wx:if="{{isBp}}" class="field"><text class="label">低压</text>
+        <input class="num" type="digit" value="{{low2}}" data-f="low2" bindinput="onInput" placeholder="最低"/>
+        <text class="muted to">至</text>
+        <input class="num" type="digit" value="{{high2}}" data-f="high2" bindinput="onInput" placeholder="最高"/>
+      </view>
+      <view class="muted hint">超出参考范围的点会标成橙色，只作标记、不作判断。只写一边也可以。</view>
+    </view>
+
+    <view class="section-title">测量场景 · 选填，用顿号分开</view>
+    <view class="card">
+      <textarea class="ta" auto-height value="{{scenesText}}" data-f="scenesText" bindinput="onInput" placeholder="如 空腹、餐后2h、睡前"/>
+      <view class="muted hint">记录时点选场景，看曲线时可以只看某个场景（比如只看空腹血糖）。</view>
+    </view>
+  </block>
+
+  <block wx:if="{{isSingle && count}}">
+    <view class="section-title">转为化验单</view>
+    <view class="card">
+      <view class="muted hint top0">以前把糖耐量这类化验结果一条条记成单值了？可以整个转成化验单，旧记录放进你选的一个子项（如 空腹），之后在同一张图里看。转换后可撤销。</view>
+      <view class="btn ghost gap" bindtap="startConvert">转为化验单…</view>
+    </view>
+  </block>
+  <block wx:if="{{canUndo}}">
+    <view class="section-title">撤销转换</view>
+    <view class="card">
+      <view class="muted hint top0">这个化验单是从单值指标「{{convFrom}}」转来的，可以恢复成转换前的样子。{{lostIfUndo ? '转换后新记的 ' + lostIfUndo + ' 组会删除。' : ''}}</view>
+      <view class="btn ghost gap" bindtap="undoConvert">恢复成单值指标</view>
+    </view>
+  </block>
+
+  <view class="btn" bindtap="save">保存</view>
+  <view wx:if="{{id}}" class="btn danger gap" bindtap="remove">删除这个指标</view>
+</view>
+
+<view wx:if="{{convStep}}" class="mask" bindtap="closeConv">
+  <view class="sheet" catchtap="noop">
+    <view class="row between sheet-head"><text class="title">{{convStep === 'tpl' ? '转成哪种化验单' : '旧记录放进哪个子项'}}</text><text class="muted" bindtap="closeConv">取消</text></view>
+    <scroll-view scroll-y class="sheet-body">
+      <block wx:if="{{convStep === 'tpl'}}">
+        <view wx:for="{{templates}}" wx:key="name" class="opt row between" data-k="{{item.key}}" bindtap="pickTemplate"><text>{{item.name}}</text><text class="muted small sub">{{item.sub}}</text></view>
+      </block>
+      <block wx:else>
+        <view wx:for="{{targets}}" wx:key="key" class="opt row between" data-k="{{item.key}}" bindtap="pickTarget"><text>{{item.name}}</text><text class="muted small">{{item.unit}}</text></view>
+      </block>
+    </scroll-view>
+  </view>
+</view>
