@@ -1,6 +1,6 @@
 <view class="dwrap">
   <view class="dtitle">{{name}} 目前在吃的药</view>
-  <view class="muted">整理于 {{today}} · 由本人在「一家医记」里记录</view>
+  <view class="muted">整理于 {{today}} · 由本人在「骆熠医记」里记录</view>
 
   <view class="dsec">药物（{{rx.length}}）</view>
   <view wx:if="{{!rx.length}}" class="muted none">没有在用的药物</view>

@@ -221,13 +221,13 @@ const ok = (c, m) => { assert(c, m); pass++; console.log('  ✓ ' + m); };
   ok(!defOpt.cost && !defOpt.exp && !defOpt.photos && defOpt.drugs && defOpt.result && defOpt.review, '默认不勾花费、就诊体验、照片');
   const shr = s.getRecord(r1.id);
   const txt = SCd.toText(shr, '我', defOpt);
-  ok(/^【就诊记录】我/.test(txt) && /日期：2026-07-23/.test(txt) && /药方：\n1\. 二甲双胍/.test(txt) && /下次复查：2026-11-20 09:30/.test(txt) && /来自一家医记 · 仅作记录$/.test(txt), '文字版：家人、日期、药方逐条、下次复查、结尾小字');
+  ok(/^【就诊记录】我/.test(txt) && /日期：2026-07-23/.test(txt) && /药方：\n1\. 二甲双胍/.test(txt) && /下次复查：2026-11-20 09:30/.test(txt) && /来自骆熠医记 · 仅作记录$/.test(txt), '文字版：家人、日期、药方逐条、下次复查、结尾小字');
   ok(!/花费|就诊体验|不喜欢/.test(txt), '默认文字里没有花费和就诊体验');
   const txt2 = SCd.toText(shr, '我', { ...defOpt, cost: true, exp: true, member: false });
   ok(/花费：合计 458.50 元/.test(txt2) && /张医生我不喜欢/.test(txt2) && /^【就诊记录】\n/.test(txt2), '勾上后才带花费和就诊体验；不勾家人就不写名字');
   const fakeCtx = { font: '', measureText: t => ({ width: t.length * 15 }) };
   const Lc = SCd.layout(fakeCtx, shr, '我', defOpt, []);
-  ok(Lc.h > 200 && Lc.ops.some(o => o.t === 'foot') && Lc.ops.filter(o => o.t === 'text').every(o => o.font !== '15px sans-serif' || o.s.length * 15 <= SCd.W - 48), '卡片排版：长句按宽度折行，底部有「来自一家医记 · 仅作记录」');
+  ok(Lc.h > 200 && Lc.ops.some(o => o.t === 'foot') && Lc.ops.filter(o => o.t === 'text').every(o => o.font !== '15px sans-serif' || o.s.length * 15 <= SCd.W - 48), '卡片排版：长句按宽度折行，底部有「来自骆熠医记 · 仅作记录」');
 
   console.log('3. 孤儿照片清理');
   const orphan = await s.persistPhoto(fakePhoto(ROOT, 0.2, 'o'), 0.2 * 1048576);
@@ -333,7 +333,7 @@ const ok = (c, m) => { assert(c, m); pass++; console.log('  ✓ ' + m); };
     const c52 = SP53.list(s53.getCurrentId(), 'supp')[0];
     ok(c52 && c52.name === '钙片' && SP53.dailyIngredients(c52).length === 0 && SP53.ingredientTotals(s53.getCurrentId()).length === 0, '0.5.2 的补剂导入后按「未填成分」处理，合计入口不出现');
     ok(MD53.drugList(s53.getCurrentId()).some(d => d.name === '维生素B' && d.tag === '处方'), '旧备份里的就诊药方带入「药物」');
-    ok(/^一家医记备份_/.test(s53.buildBackupPart(s53.planBackup(), 0).fileName), '备份文件名为「一家医记备份_…」');
+    ok(/^骆熠医记备份_/.test(s53.buildBackupPart(s53.planBackup(), 0).fileName), '备份文件名为「骆熠医记备份_…」');
   }
 
   console.log('8. 损坏的包');

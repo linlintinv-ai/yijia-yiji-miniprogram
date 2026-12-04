@@ -1,4 +1,4 @@
-const VERSION = '0.5.5';
+const VERSION = '0.5.6';
 
 const DRUG_STATUS = [
   { key: 'taking', label: '正在吃' },

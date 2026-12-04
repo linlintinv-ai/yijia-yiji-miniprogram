@@ -10,7 +10,7 @@
     "minified": true,
     "urlCheck": true
   },
-  "description": "一家医记：全家就诊与用药记录，数据只存本机",
+  "description": "骆熠医记（原一家医记）：全家就诊与用药记录，数据只存本机",
   "packOptions": {
     "ignore": [
       {

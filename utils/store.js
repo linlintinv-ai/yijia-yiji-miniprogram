@@ -404,7 +404,7 @@ function buildBackupPart(plan, i) {
   ensureDir(EXPORT_DIR);
   const n = plan.parts.length;
   const date = today().replace(/-/g, '');
-  const fileName = n === 1 ? `一家医记备份_${date}.zip` : `一家医记备份_${date}_第${i + 1}包共${n}包.zip`;
+  const fileName = n === 1 ? `骆熠医记备份_${date}.zip` : `骆熠医记备份_${date}_第${i + 1}包共${n}包.zip`;
   const path = `${EXPORT_DIR}/${fileName}`;
   const json = JSON.stringify({ ...plan.payload, part: i + 1, parts: n });
   zip.writeZip(fs(), path, [{ name: 'data.json', data: zip.utf8Encode(json) }, ...plan.parts[i].photos.map(p => ({ name: p.name, path: p.path }))]);
@@ -413,8 +413,8 @@ function buildBackupPart(plan, i) {
 
 // ---------- 导入：合并，同一条记录以较新修改为准 ----------
 function mergeData(data, writePhoto) {
-  if (!data || data.app !== 'yijia-yiji') throw new Error('不是一家医记的备份文件');
-  if ((data.version || 1) > BACKUP_VERSION) throw new Error('这个备份来自更新版本的一家医记，请先更新小程序');
+  if (!data || data.app !== 'yijia-yiji') throw new Error('不是骆熠医记（原一家医记）的备份文件');
+  if ((data.version || 1) > BACKUP_VERSION) throw new Error('这个备份来自更新版本的骆熠医记，请先更新小程序');
   ensureDir(PHOTO_DIR);
   let ms = getMembers();
   // 新手机上只有默认的「我」且没有记录：直接用备份里的家人，避免出现两个「我」

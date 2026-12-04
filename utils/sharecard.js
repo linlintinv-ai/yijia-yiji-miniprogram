@@ -16,7 +16,7 @@ const OPTIONS = [
   { key: 'exp', label: '就诊体验', on: false },
   { key: 'photos', label: '照片', on: false }
 ];
-const FOOTER = '来自一家医记 · 仅作记录';
+const FOOTER = '来自骆熠医记 · 仅作记录';
 
 function drugLine(d, i) {
   const parts = [d.name];

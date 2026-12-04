@@ -17,7 +17,7 @@ function addVisitToCalendar({ date, time, hospital, dept, memberName }) {
       startTime,
       allDay: !hasTime,
       location: hospital || '',
-      description: '来自「一家医记」。记得带上病历、医保卡和上次的检查单。',
+      description: '来自「骆熠医记」。记得带上病历、医保卡和上次的检查单。',
       alarm: true,
       alarmOffset,
       success: resolve,

@@ -134,7 +134,7 @@ function readZip(buffer) {
     const commentLen = dv.getUint16(p + 32, true);
     const local = dv.getUint32(p + 42, true);
     const name = utf8Decode(u8.subarray(p + 46, p + 46 + nameLen));
-    if (method !== 0) throw new Error('这个压缩包不是一家医记导出的备份');
+    if (method !== 0) throw new Error('这个压缩包不是骆熠医记导出的备份');
     const start = local + 30 + dv.getUint16(local + 26, true) + dv.getUint16(local + 28, true);
     const data = u8.subarray(start, start + size);
     if (crc32(data) !== crc) throw new Error('备份包里的「' + name + '」已损坏');

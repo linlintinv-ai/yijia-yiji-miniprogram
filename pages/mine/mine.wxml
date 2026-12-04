@@ -59,7 +59,7 @@
 
   <view class="section-title">关于</view>
   <view class="card muted about">
-    <view>一家医记只做记录：所有内容只保存在你的手机本地，开发者看不到，也不会上传到任何服务器。</view>
+    <view>骆熠医记只做记录：所有内容只保存在你的手机本地，开发者看不到，也不会上传到任何服务器。</view>
     <view class="gap-s">本工具不提供诊断、报告解读或用药建议。身体不适请及时就医，用药请遵医嘱。</view>
     <view class="gap-s">版本 {{version}}</view>
   </view>
